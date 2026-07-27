@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MVM Cargo Corporate Website
 
-## Getting Started
+Premium multilingual corporate single-page platform for logistics and grain markets.
 
-First, run the development server:
+Built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and next-intl.
+
+## Highlights
+
+- Enterprise-grade frontend architecture with reusable section components
+- Deep corporate dark theme with reusable glassmorphism UI primitives
+- English and Ukrainian localization with locale-based routing
+- Content centralized in locale dictionaries for rapid business updates
+- Production-ready build with static generation for supported locales
+
+## Tech Stack
+
+- Next.js 16 App Router
+- React 19
+- TypeScript 5
+- Tailwind CSS 4
+- Framer Motion
+- next-intl
+- lucide-react
+
+## Quick Start
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Run development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open in browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- http://localhost:3000
+- http://localhost:3000/en
+- http://localhost:3000/uk
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available Scripts
 
-## Learn More
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+.
+├── next.config.mjs
+├── src
+│   ├── app
+│   │   ├── [locale]
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── favicon.ico
+│   │   ├── globals.css
+│   │   └── layout.tsx
+│   ├── components
+│   │   ├── Companies.tsx
+│   │   ├── Footer.tsx
+│   │   ├── Header.tsx
+│   │   ├── Hero.tsx
+│   │   ├── Network.tsx
+│   │   ├── Services.tsx
+│   │   ├── Stats.tsx
+│   │   └── ui
+│   │       └── GlassCard.tsx
+│   ├── i18n.ts
+│   ├── messages
+│   │   ├── en.json
+│   │   └── uk.json
+│   └── proxy.ts
+└── public
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Internationalization
 
-## Deploy on Vercel
+- Supported locales: `en`, `uk`
+- Default locale: `en`
+- Routing and locale detection are configured in `src/proxy.ts`
+- Message loading and locale validation are configured in `src/i18n.ts`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Content Source of Truth
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All user-facing content is managed under `HardcodedData` in:
+
+- `src/messages/en.json`
+- `src/messages/uk.json`
+
+This includes:
+
+- Navigation labels and links
+- Section headings and body text
+- CTA labels and URLs
+- Placeholder image URLs
+
+## Images and Assets
+
+- Put production assets in `public/images/...`
+- Prefer `AVIF` for photo-heavy backgrounds
+- Use `WebP` as fallback where needed
+- Use `SVG` for logos and icons
+- Keep hero and card images optimized per viewport
+
+Example JSON value:
+
+```json
+{
+	"backgroundImageUrl": "/images/hero/hero-main.avif"
+}
+```
+
+## Styling and Motion Guidelines
+
+- Reuse the shared glassmorphism class via `GlassCard`
+- Keep animations subtle: fade-in, staggered grids, spring hover states
+- Preserve responsive behavior for desktop and mobile
+
+## Build and Production Check
+
+```bash
+npm run build
+npm run start
+```
+
+## Git Workflow
+
+1. Create a feature branch
+2. Commit logically grouped changes
+3. Open a pull request with screenshots for UI changes
+4. Keep content updates in `src/messages/*.json`
+
+## License
+
+Proprietary project for MVM Cargo website development.

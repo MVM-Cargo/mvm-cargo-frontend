@@ -1,0 +1,151 @@
+{
+  "HardcodedData": {
+    "header": {
+      "logo": {
+        "primary": "MVM",
+        "secondary": "GROUP"
+      },
+      "links": [
+        { "label": "Про нас", "href": "#about" },
+        { "label": "Компанії", "href": "#companies" },
+        { "label": "Послуги", "href": "#services" },
+        { "label": "Ринки", "href": "#network" },
+        { "label": "Новини", "href": "#news" },
+        { "label": "Контакти", "href": "#contacts" }
+      ],
+      "languageSwitcher": {
+        "label": "UK"
+      },
+      "getInTouch": {
+        "label": "Зв'язатися",
+        "href": "#contacts"
+      }
+    },
+    "hero": {
+      "backgroundImageUrl": "https://placehold.co/1600x900/1a1a1a/ffffff?text=Hero+Background",
+      "headline": "Поєднуємо агросектор зі світовими ринками",
+      "subheadline": "Міжнародна торгівля зерном та логістичні рішення для масштабу, надійності й швидкості.",
+      "features": [
+        {
+          "icon": "globe",
+          "title": "Глобальне охоплення",
+          "description": "10+ країн"
+        },
+        {
+          "icon": "train",
+          "title": "Залізнична логістика",
+          "description": "Надійно та ефективно"
+        },
+        {
+          "icon": "ship",
+          "title": "Морські та автоперевезення",
+          "description": "Рішення по всьому світу"
+        },
+        {
+          "icon": "wheat",
+          "title": "Торгівля зерном",
+          "description": "Якість, довіра, результат"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Наші компанії",
+          "href": "#companies",
+          "variant": "primary"
+        },
+        {
+          "label": "Зв'язатися",
+          "href": "#contacts",
+          "variant": "secondary"
+        }
+      ]
+    },
+    "companies": {
+      "sectionTitle": "Наші компанії",
+      "items": [
+        {
+          "title": "MVM Trade",
+          "subtitle": "Торгівля зерном",
+          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Trade",
+          "bullets": [
+            "Експорт зернових та олійних",
+            "Глобальна мережа покупців",
+            "Надійний ланцюг постачання"
+          ],
+          "button": { "label": "Детальніше", "href": "#" }
+        },
+        {
+          "title": "MVM Logistics",
+          "subtitle": "Залізничні перевезення",
+          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Logistics",
+          "bullets": [
+            "Послуги залізничного транспорту",
+            "Термінальні операції",
+            "Координація парку"
+          ],
+          "button": { "label": "Детальніше", "href": "#" }
+        },
+        {
+          "title": "MVM Cargo",
+          "subtitle": "Європейська логістика",
+          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Cargo",
+          "bullets": [
+            "Автоперевезення по Європі",
+            "Експедирування вантажів",
+            "Митниця та документація"
+          ],
+          "button": { "label": "Детальніше", "href": "#" }
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "icon": "building", "value": "3", "label": "Компанії" },
+        { "icon": "globe", "value": "10+", "label": "Країн" },
+        { "icon": "users", "value": "1000+", "label": "Партнерів" },
+        { "icon": "train", "value": "10 000+", "label": "Вагонів" },
+        { "icon": "anchor", "value": "15+", "label": "Портових терміналів" },
+        { "icon": "shield", "value": "24/7", "label": "Підтримка" }
+      ]
+    },
+    "services": {
+      "sectionTitle": "Наші послуги",
+      "items": [
+        { "icon": "train", "title": "Залізничні перевезення" },
+        { "icon": "wheat", "title": "Торгівля зерном" },
+        { "icon": "ship", "title": "Морські перевезення" },
+        { "icon": "truck", "title": "Автоперевезення" },
+        { "icon": "boxes", "title": "Експедирування" },
+        { "icon": "file", "title": "Документація" },
+        { "icon": "warehouse", "title": "Складські рішення" },
+        { "icon": "shield", "title": "Митна підтримка" }
+      ]
+    },
+    "network": {
+      "sectionTitle": "Морські маршрути та наша мережа",
+      "mapImageUrl": "https://placehold.co/1600x700/1a1a1a/ffffff?text=Network+Map",
+      "seaRoutes": {
+        "title": "Морські маршрути",
+        "description": "З Одеси та термінальних портів до ключових портів призначення по всьому світу."
+      },
+      "ourNetwork": {
+        "title": "Наша мережа",
+        "description": "Операційна присутність у стратегічних вузлах Європи та Чорноморського регіону."
+      }
+    },
+    "footer": {
+      "logo": {
+        "primary": "MVM",
+        "secondary": "GROUP"
+      },
+      "tagline": "Рухаємо цінність між ринками",
+      "phone": "+34 600 000 000",
+      "email": "info@mvmgroup.com",
+      "location": "Valencia, Spain",
+      "contactButton": {
+        "label": "Зв'язатися",
+        "href": "#contacts"
+      }
+    }
+  }
+}

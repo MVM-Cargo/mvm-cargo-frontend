@@ -1,0 +1,151 @@
+{
+  "HardcodedData": {
+    "header": {
+      "logo": {
+        "primary": "MVM",
+        "secondary": "GROUP"
+      },
+      "links": [
+        { "label": "About Us", "href": "#about" },
+        { "label": "Companies", "href": "#companies" },
+        { "label": "Services", "href": "#services" },
+        { "label": "Markets", "href": "#network" },
+        { "label": "News", "href": "#news" },
+        { "label": "Contacts", "href": "#contacts" }
+      ],
+      "languageSwitcher": {
+        "label": "EN"
+      },
+      "getInTouch": {
+        "label": "Get in Touch",
+        "href": "#contacts"
+      }
+    },
+    "hero": {
+      "backgroundImageUrl": "https://placehold.co/1600x900/1a1a1a/ffffff?text=Hero+Background",
+      "headline": "Connecting Agriculture with Global Markets",
+      "subheadline": "International grain trading and logistics solutions tailored for scale, reliability, and speed.",
+      "features": [
+        {
+          "icon": "globe",
+          "title": "Global Reach",
+          "description": "10+ countries"
+        },
+        {
+          "icon": "train",
+          "title": "Rail Logistics",
+          "description": "Reliable and efficient"
+        },
+        {
+          "icon": "ship",
+          "title": "Sea and Road Freight",
+          "description": "Worldwide solutions"
+        },
+        {
+          "icon": "wheat",
+          "title": "Grain Trading",
+          "description": "Quality, trust, performance"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Our Companies",
+          "href": "#companies",
+          "variant": "primary"
+        },
+        {
+          "label": "Get in Touch",
+          "href": "#contacts",
+          "variant": "secondary"
+        }
+      ]
+    },
+    "companies": {
+      "sectionTitle": "Our Companies",
+      "items": [
+        {
+          "title": "MVM Trade",
+          "subtitle": "Grain Trading",
+          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Trade",
+          "bullets": [
+            "Export of grain and oilseeds",
+            "Global buyer network",
+            "Supply chain reliability"
+          ],
+          "button": { "label": "Learn More", "href": "#" }
+        },
+        {
+          "title": "MVM Logistics",
+          "subtitle": "Rail Freight Solutions",
+          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Logistics",
+          "bullets": [
+            "Rail transportation services",
+            "Terminal operations",
+            "Fleet coordination"
+          ],
+          "button": { "label": "Learn More", "href": "#" }
+        },
+        {
+          "title": "MVM Cargo",
+          "subtitle": "European Logistics",
+          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Cargo",
+          "bullets": [
+            "Road freight across Europe",
+            "Freight forwarding",
+            "Customs and documentation"
+          ],
+          "button": { "label": "Learn More", "href": "#" }
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "icon": "building", "value": "3", "label": "Companies" },
+        { "icon": "globe", "value": "10+", "label": "Countries" },
+        { "icon": "users", "value": "1000+", "label": "Partners" },
+        { "icon": "train", "value": "10 000+", "label": "Rail Wagons" },
+        { "icon": "anchor", "value": "15+", "label": "Port Terminals" },
+        { "icon": "shield", "value": "24/7", "label": "Support" }
+      ]
+    },
+    "services": {
+      "sectionTitle": "Our Services",
+      "items": [
+        { "icon": "train", "title": "Rail Transport" },
+        { "icon": "wheat", "title": "Grain Trading" },
+        { "icon": "ship", "title": "Sea Freight" },
+        { "icon": "truck", "title": "Road Freight" },
+        { "icon": "boxes", "title": "Freight Forwarding" },
+        { "icon": "file", "title": "Documentation" },
+        { "icon": "warehouse", "title": "Storage Solutions" },
+        { "icon": "shield", "title": "Customs Support" }
+      ]
+    },
+    "network": {
+      "sectionTitle": "Sea Routes and Our Network",
+      "mapImageUrl": "https://placehold.co/1600x700/1a1a1a/ffffff?text=Network+Map",
+      "seaRoutes": {
+        "title": "Sea Routes",
+        "description": "From Odessa and terminal ports to major destination ports worldwide."
+      },
+      "ourNetwork": {
+        "title": "Our Network",
+        "description": "Operational footprint across strategic hubs in Europe and the Black Sea region."
+      }
+    },
+    "footer": {
+      "logo": {
+        "primary": "MVM",
+        "secondary": "GROUP"
+      },
+      "tagline": "Moving Value Across Markets",
+      "phone": "+34 600 000 000",
+      "email": "info@mvmgroup.com",
+      "location": "Valencia, Spain",
+      "contactButton": {
+        "label": "Contact Us",
+        "href": "#contacts"
+      }
+    }
+  }
+}

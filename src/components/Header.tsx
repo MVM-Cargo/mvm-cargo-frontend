@@ -1,0 +1,90 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { motion } from "framer-motion";
+import { ArrowRight, ChevronDown, Globe } from "lucide-react";
+
+import GlassCard, { GLASSMORPHISM_CLASS } from "@/src/components/ui/GlassCard";
+
+type HeaderData = {
+  logo: { primary: string; secondary: string };
+  links: Array<{ label: string; href: string }>;
+  languageSwitcher: { label: string };
+  getInTouch: { label: string; href: string };
+};
+
+function withLocalePath(pathname: string, locale: string) {
+  const segments = pathname.split("/");
+  if (segments[1] === "en" || segments[1] === "uk") {
+    segments[1] = locale;
+  } else {
+    segments.splice(1, 0, locale);
+  }
+
+  return segments.join("/") || `/${locale}`;
+}
+
+export default function Header() {
+  const t = useTranslations();
+  const locale = useLocale();
+  const pathname = usePathname();
+
+  // TODO: HARDCODED_DATA - Find and replace real links/texts/images in src/messages/en.json
+  const data = t.raw("HardcodedData.header") as HeaderData;
+
+  const targetLocale = locale === "en" ? "uk" : "en";
+  const localeHref = withLocalePath(pathname, targetLocale);
+
+  return (
+    <header className="section-shell sticky top-3 z-50 pt-3">
+      <GlassCard className="px-4 py-3 md:px-6">
+        <div className="flex flex-wrap items-center gap-4 md:flex-nowrap">
+          <div className="mr-4 leading-tight">
+            <p className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-[0.18em] text-white">
+              {data.logo.primary}
+            </p>
+            <p className="text-xs tracking-[0.42em] text-slate-300">{data.logo.secondary}</p>
+          </div>
+
+          <nav className="hidden flex-1 items-center justify-center gap-6 lg:flex">
+            {data.links.map((item) => (
+              <motion.a
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
+                whileHover={{ y: -2 }}
+                transition={{ type: "spring", stiffness: 360, damping: 20 }}
+              >
+                {item.label}
+              </motion.a>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-3">
+            <Link
+              href={localeHref}
+              className={`${GLASSMORPHISM_CLASS} inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold tracking-wider text-slate-100`}
+            >
+              <Globe className="h-4 w-4" />
+              {data.languageSwitcher.label}
+              <ChevronDown className="h-3.5 w-3.5" />
+            </Link>
+
+            <motion.a
+              href={data.getInTouch.href}
+              className="inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/20 px-4 py-2 text-sm font-semibold text-amber-100"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 320, damping: 18 }}
+            >
+              {data.getInTouch.label}
+              <ArrowRight className="h-4 w-4" />
+            </motion.a>
+          </div>
+        </div>
+      </GlassCard>
+    </header>
+  );
+}

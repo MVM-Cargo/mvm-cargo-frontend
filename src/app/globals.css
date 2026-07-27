@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #05070d;
+  --bg-secondary: #0b1220;
+  --text-primary: #e9eefb;
+  --text-muted: #b4bfd6;
+  --accent: #ffb341;
+  --accent-strong: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 179, 65, 0.22), transparent 35%),
+    radial-gradient(circle at 90% 0%, rgba(59, 130, 246, 0.2), transparent 30%),
+    linear-gradient(130deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, #0a101c 100%);
+}
+
+.noise-layer {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 0.7px, transparent 0.7px);
+  background-size: 3px 3px;
+  opacity: 0.17;
+}
+
+.section-shell {
+  width: min(1200px, calc(100% - 2rem));
+  margin-inline: auto;
+}
