@@ -6,12 +6,30 @@
         "secondary": "GROUP"
       },
       "links": [
-        { "label": "About Us", "href": "#about" },
-        { "label": "Companies", "href": "#companies" },
-        { "label": "Services", "href": "#services" },
-        { "label": "Markets", "href": "#network" },
-        { "label": "News", "href": "#news" },
-        { "label": "Contacts", "href": "#contacts" }
+        {
+          "label": "About Us",
+          "href": "#about"
+        },
+        {
+          "label": "Companies",
+          "href": "#companies"
+        },
+        {
+          "label": "Services",
+          "href": "#services"
+        },
+        {
+          "label": "Markets",
+          "href": "#network"
+        },
+        {
+          "label": "News",
+          "href": "#news"
+        },
+        {
+          "label": "Contacts",
+          "href": "#contacts"
+        }
       ],
       "languageSwitcher": {
         "label": "EN"
@@ -22,7 +40,7 @@
       }
     },
     "hero": {
-      "backgroundImageUrl": "https://placehold.co/1600x900/1a1a1a/ffffff?text=Hero+Background",
+      "backgroundImageUrl": "/images/hero.png",
       "headline": "Connecting Agriculture with Global Markets",
       "subheadline": "International grain trading and logistics solutions tailored for scale, reliability, and speed.",
       "features": [
@@ -72,7 +90,10 @@
             "Global buyer network",
             "Supply chain reliability"
           ],
-          "button": { "label": "Learn More", "href": "#" }
+          "button": {
+            "label": "Learn More",
+            "href": "#"
+          }
         },
         {
           "title": "MVM Logistics",
@@ -83,7 +104,10 @@
             "Terminal operations",
             "Fleet coordination"
           ],
-          "button": { "label": "Learn More", "href": "#" }
+          "button": {
+            "label": "Learn More",
+            "href": "#"
+          }
         },
         {
           "title": "MVM Cargo",
@@ -94,31 +118,82 @@
             "Freight forwarding",
             "Customs and documentation"
           ],
-          "button": { "label": "Learn More", "href": "#" }
+          "button": {
+            "label": "Learn More",
+            "href": "#"
+          }
         }
       ]
     },
     "stats": {
       "items": [
-        { "icon": "building", "value": "3", "label": "Companies" },
-        { "icon": "globe", "value": "10+", "label": "Countries" },
-        { "icon": "users", "value": "1000+", "label": "Partners" },
-        { "icon": "train", "value": "10 000+", "label": "Rail Wagons" },
-        { "icon": "anchor", "value": "15+", "label": "Port Terminals" },
-        { "icon": "shield", "value": "24/7", "label": "Support" }
+        {
+          "icon": "building",
+          "value": "3",
+          "label": "Companies"
+        },
+        {
+          "icon": "globe",
+          "value": "10+",
+          "label": "Countries"
+        },
+        {
+          "icon": "users",
+          "value": "1000+",
+          "label": "Partners"
+        },
+        {
+          "icon": "train",
+          "value": "10 000+",
+          "label": "Rail Wagons"
+        },
+        {
+          "icon": "anchor",
+          "value": "15+",
+          "label": "Port Terminals"
+        },
+        {
+          "icon": "shield",
+          "value": "24/7",
+          "label": "Support"
+        }
       ]
     },
     "services": {
       "sectionTitle": "Our Services",
       "items": [
-        { "icon": "train", "title": "Rail Transport" },
-        { "icon": "wheat", "title": "Grain Trading" },
-        { "icon": "ship", "title": "Sea Freight" },
-        { "icon": "truck", "title": "Road Freight" },
-        { "icon": "boxes", "title": "Freight Forwarding" },
-        { "icon": "file", "title": "Documentation" },
-        { "icon": "warehouse", "title": "Storage Solutions" },
-        { "icon": "shield", "title": "Customs Support" }
+        {
+          "icon": "train",
+          "title": "Rail Transport"
+        },
+        {
+          "icon": "wheat",
+          "title": "Grain Trading"
+        },
+        {
+          "icon": "ship",
+          "title": "Sea Freight"
+        },
+        {
+          "icon": "truck",
+          "title": "Road Freight"
+        },
+        {
+          "icon": "boxes",
+          "title": "Freight Forwarding"
+        },
+        {
+          "icon": "file",
+          "title": "Documentation"
+        },
+        {
+          "icon": "warehouse",
+          "title": "Storage Solutions"
+        },
+        {
+          "icon": "shield",
+          "title": "Customs Support"
+        }
       ]
     },
     "network": {

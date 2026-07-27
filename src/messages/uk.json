@@ -6,12 +6,30 @@
         "secondary": "GROUP"
       },
       "links": [
-        { "label": "Про нас", "href": "#about" },
-        { "label": "Компанії", "href": "#companies" },
-        { "label": "Послуги", "href": "#services" },
-        { "label": "Ринки", "href": "#network" },
-        { "label": "Новини", "href": "#news" },
-        { "label": "Контакти", "href": "#contacts" }
+        {
+          "label": "Про нас",
+          "href": "#about"
+        },
+        {
+          "label": "Компанії",
+          "href": "#companies"
+        },
+        {
+          "label": "Послуги",
+          "href": "#services"
+        },
+        {
+          "label": "Ринки",
+          "href": "#network"
+        },
+        {
+          "label": "Новини",
+          "href": "#news"
+        },
+        {
+          "label": "Контакти",
+          "href": "#contacts"
+        }
       ],
       "languageSwitcher": {
         "label": "UK"
@@ -22,7 +40,7 @@
       }
     },
     "hero": {
-      "backgroundImageUrl": "https://placehold.co/1600x900/1a1a1a/ffffff?text=Hero+Background",
+      "backgroundImageUrl": "/images/hero.png",
       "headline": "Поєднуємо агросектор зі світовими ринками",
       "subheadline": "Міжнародна торгівля зерном та логістичні рішення для масштабу, надійності й швидкості.",
       "features": [
@@ -72,7 +90,10 @@
             "Глобальна мережа покупців",
             "Надійний ланцюг постачання"
           ],
-          "button": { "label": "Детальніше", "href": "#" }
+          "button": {
+            "label": "Детальніше",
+            "href": "#"
+          }
         },
         {
           "title": "MVM Logistics",
@@ -83,7 +104,10 @@
             "Термінальні операції",
             "Координація парку"
           ],
-          "button": { "label": "Детальніше", "href": "#" }
+          "button": {
+            "label": "Детальніше",
+            "href": "#"
+          }
         },
         {
           "title": "MVM Cargo",
@@ -94,31 +118,82 @@
             "Експедирування вантажів",
             "Митниця та документація"
           ],
-          "button": { "label": "Детальніше", "href": "#" }
+          "button": {
+            "label": "Детальніше",
+            "href": "#"
+          }
         }
       ]
     },
     "stats": {
       "items": [
-        { "icon": "building", "value": "3", "label": "Компанії" },
-        { "icon": "globe", "value": "10+", "label": "Країн" },
-        { "icon": "users", "value": "1000+", "label": "Партнерів" },
-        { "icon": "train", "value": "10 000+", "label": "Вагонів" },
-        { "icon": "anchor", "value": "15+", "label": "Портових терміналів" },
-        { "icon": "shield", "value": "24/7", "label": "Підтримка" }
+        {
+          "icon": "building",
+          "value": "3",
+          "label": "Компанії"
+        },
+        {
+          "icon": "globe",
+          "value": "10+",
+          "label": "Країн"
+        },
+        {
+          "icon": "users",
+          "value": "1000+",
+          "label": "Партнерів"
+        },
+        {
+          "icon": "train",
+          "value": "10 000+",
+          "label": "Вагонів"
+        },
+        {
+          "icon": "anchor",
+          "value": "15+",
+          "label": "Портових терміналів"
+        },
+        {
+          "icon": "shield",
+          "value": "24/7",
+          "label": "Підтримка"
+        }
       ]
     },
     "services": {
       "sectionTitle": "Наші послуги",
       "items": [
-        { "icon": "train", "title": "Залізничні перевезення" },
-        { "icon": "wheat", "title": "Торгівля зерном" },
-        { "icon": "ship", "title": "Морські перевезення" },
-        { "icon": "truck", "title": "Автоперевезення" },
-        { "icon": "boxes", "title": "Експедирування" },
-        { "icon": "file", "title": "Документація" },
-        { "icon": "warehouse", "title": "Складські рішення" },
-        { "icon": "shield", "title": "Митна підтримка" }
+        {
+          "icon": "train",
+          "title": "Залізничні перевезення"
+        },
+        {
+          "icon": "wheat",
+          "title": "Торгівля зерном"
+        },
+        {
+          "icon": "ship",
+          "title": "Морські перевезення"
+        },
+        {
+          "icon": "truck",
+          "title": "Автоперевезення"
+        },
+        {
+          "icon": "boxes",
+          "title": "Експедирування"
+        },
+        {
+          "icon": "file",
+          "title": "Документація"
+        },
+        {
+          "icon": "warehouse",
+          "title": "Складські рішення"
+        },
+        {
+          "icon": "shield",
+          "title": "Митна підтримка"
+        }
       ]
     },
     "network": {
