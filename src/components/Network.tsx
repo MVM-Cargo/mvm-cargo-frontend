@@ -25,14 +25,14 @@ export default function Network() {
 
       <GlassCard className="relative overflow-hidden p-5 md:p-8">
         <div
-          className="absolute inset-0 opacity-25"
+          className="absolute inset-0 opacity-40"
           style={{
             backgroundImage: `url(${data.mapImageUrl})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#060b18]/95 via-[#060b18]/78 to-[#0d1628]/90" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#060b18]/72 via-[#060b18]/55 to-[#0d1628]/68" />
 
         <div className="relative z-10 grid gap-4 md:grid-cols-2">
           <motion.div

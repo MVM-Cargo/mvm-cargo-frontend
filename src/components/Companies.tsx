@@ -39,14 +39,14 @@ export default function Companies() {
           >
             <GlassCard className="relative h-full overflow-hidden p-5">
               <div
-                className="absolute inset-0 opacity-30"
+                className="absolute inset-0 opacity-45"
                 style={{
                   backgroundImage: `url(${company.backgroundImageUrl})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/30 to-[#05070d]/95" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/8 via-black/16 to-[#05070d]/72" />
 
               <div className="relative z-10 flex h-full flex-col">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-amber-300">{company.subtitle}</p>

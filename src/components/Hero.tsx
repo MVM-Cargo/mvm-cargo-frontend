@@ -52,7 +52,7 @@ export default function Hero() {
         animate="show"
         className="relative overflow-hidden rounded-[28px] border border-white/10"
         style={{
-          backgroundImage: `linear-gradient(115deg, rgba(4, 10, 24, 0.88), rgba(4, 10, 24, 0.5) 45%, rgba(4, 10, 24, 0.78)), url(${data.backgroundImageUrl})`,
+          backgroundImage: `linear-gradient(115deg, rgba(4, 10, 24, 0.72), rgba(4, 10, 24, 0.34) 45%, rgba(4, 10, 24, 0.62)), url(${data.backgroundImageUrl})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -77,8 +77,8 @@ export default function Hero() {
                   key={button.label}
                   href={button.href}
                   className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${isPrimary
-                      ? "bg-amber-500 text-slate-950 hover:bg-amber-400"
-                      : `${GLASSMORPHISM_CLASS} text-slate-100 hover:bg-white/10`
+                    ? "bg-amber-500 text-slate-950 hover:bg-amber-400"
+                    : `${GLASSMORPHISM_CLASS} text-slate-100 hover:bg-white/10`
                     }`}
                   whileHover={{ y: -2, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}

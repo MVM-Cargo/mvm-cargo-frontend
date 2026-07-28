@@ -84,7 +84,7 @@
         {
           "title": "MVM Trade",
           "subtitle": "Grain Trading",
-          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Trade",
+          "backgroundImageUrl": "/images/trade.png",
           "bullets": [
             "Export of grain and oilseeds",
             "Global buyer network",
@@ -98,7 +98,7 @@
         {
           "title": "MVM Logistics",
           "subtitle": "Rail Freight Solutions",
-          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Logistics",
+          "backgroundImageUrl": "/images/logistic.png",
           "bullets": [
             "Rail transportation services",
             "Terminal operations",
@@ -112,7 +112,7 @@
         {
           "title": "MVM Cargo",
           "subtitle": "European Logistics",
-          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Cargo",
+          "backgroundImageUrl": "/images/cargo.png",
           "bullets": [
             "Road freight across Europe",
             "Freight forwarding",
