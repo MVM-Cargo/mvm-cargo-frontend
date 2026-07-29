@@ -84,7 +84,7 @@
         {
           "title": "MVM Trade",
           "subtitle": "Торгівля зерном",
-          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Trade",
+          "backgroundImageUrl": "/images/trade.png",
           "bullets": [
             "Експорт зернових та олійних",
             "Глобальна мережа покупців",
@@ -98,7 +98,7 @@
         {
           "title": "MVM Logistics",
           "subtitle": "Залізничні перевезення",
-          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Logistics",
+          "backgroundImageUrl": "/images/logistic.png",
           "bullets": [
             "Послуги залізничного транспорту",
             "Термінальні операції",
@@ -112,7 +112,7 @@
         {
           "title": "MVM Cargo",
           "subtitle": "Європейська логістика",
-          "backgroundImageUrl": "https://placehold.co/900x500/1a1a1a/ffffff?text=MVM+Cargo",
+          "backgroundImageUrl": "/images/cargo.png",
           "bullets": [
             "Автоперевезення по Європі",
             "Експедирування вантажів",
@@ -199,6 +199,8 @@
     "network": {
       "sectionTitle": "Морські маршрути та наша мережа",
       "mapImageUrl": "https://placehold.co/1600x700/1a1a1a/ffffff?text=Network+Map",
+      "seaRoutesImageUrl": "/images/sea_routes.png",
+      "networkImageUrl": "/images/network.png",
       "seaRoutes": {
         "title": "Морські маршрути",
         "description": "З Одеси та термінальних портів до ключових портів призначення по всьому світу."
