@@ -38,14 +38,14 @@ export default function Header() {
   const localeHref = withLocalePath(pathname, targetLocale);
 
   return (
-    <header className="section-shell sticky top-3 z-50 pt-3">
-      <GlassCard className="px-4 py-3 md:px-6">
+    <header className="section-shell relative z-50 -mb-[70px] pt-3">
+      <GlassCard className="rounded-none border-x-0 border-t-0 bg-black/18 px-4 py-3 shadow-none backdrop-blur-sm md:px-6">
         <div className="flex flex-wrap items-center gap-4 md:flex-nowrap">
           <div className="mr-4 leading-tight">
             <p className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold tracking-[0.18em] text-white">
               {data.logo.primary}
             </p>
-            <p className="text-xs tracking-[0.42em] text-slate-300">{data.logo.secondary}</p>
+            <p className="text-[11px] tracking-[0.42em] text-slate-300">{data.logo.secondary}</p>
           </div>
 
           <nav className="hidden flex-1 items-center justify-center gap-6 lg:flex">
@@ -53,7 +53,7 @@ export default function Header() {
               <motion.a
                 key={item.label}
                 href={item.href}
-                className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
+                className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-100/90 transition-colors hover:text-white"
                 whileHover={{ y: -2 }}
                 transition={{ type: "spring", stiffness: 360, damping: 20 }}
               >
@@ -65,7 +65,7 @@ export default function Header() {
           <div className="ml-auto flex items-center gap-3">
             <Link
               href={localeHref}
-              className={`${GLASSMORPHISM_CLASS} inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold tracking-wider text-slate-100`}
+              className={`${GLASSMORPHISM_CLASS} inline-flex items-center gap-2 rounded-md border-amber-300/30 bg-black/25 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-100`}
             >
               <Globe className="h-4 w-4" />
               {data.languageSwitcher.label}
@@ -74,7 +74,7 @@ export default function Header() {
 
             <motion.a
               href={data.getInTouch.href}
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/20 px-4 py-2 text-sm font-semibold text-amber-100"
+              className="inline-flex items-center gap-2 rounded-md border border-amber-300/55 bg-amber-500/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-100"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 320, damping: 18 }}

@@ -8,13 +8,15 @@ import Stats from "@/src/components/Stats";
 
 export default function HomePage() {
   return (
-    <main className="pb-8">
+    <main className="pb-6">
       <Header />
       <Hero />
       <Companies />
       <Stats />
-      <Services />
-      <Network />
+      <section className="section-shell mt-0 grid gap-0 border border-white/15 border-t-0 lg:grid-cols-[0.42fr_0.58fr]">
+        <Services />
+        <Network />
+      </section>
       <Footer />
     </main>
   );

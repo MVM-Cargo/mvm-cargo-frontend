@@ -42,7 +42,7 @@
     "hero": {
       "backgroundImageUrl": "/images/hero.png",
       "headline": "Connecting Agriculture with Global Markets",
-      "subheadline": "International grain trading and logistics solutions tailored for scale, reliability, and speed.",
+      "subheadline": "International grain trading & logistics solutions.",
       "features": [
         {
           "icon": "globe",
@@ -199,6 +199,8 @@
     "network": {
       "sectionTitle": "Sea Routes and Our Network",
       "mapImageUrl": "https://placehold.co/1600x700/1a1a1a/ffffff?text=Network+Map",
+      "seaRoutesImageUrl": "/images/sea_routes.png",
+      "networkImageUrl": "/images/network.png",
       "seaRoutes": {
         "title": "Sea Routes",
         "description": "From Odessa and terminal ports to major destination ports worldwide."

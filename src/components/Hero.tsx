@@ -45,31 +45,31 @@ export default function Hero() {
   const data = t.raw("HardcodedData.hero") as HeroData;
 
   return (
-    <section id="about" className="section-shell mt-4">
+    <section id="about" className="section-shell mt-0">
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative overflow-hidden rounded-[28px] border border-white/10"
+        className="relative overflow-hidden border border-white/15"
         style={{
-          backgroundImage: `linear-gradient(115deg, rgba(4, 10, 24, 0.72), rgba(4, 10, 24, 0.34) 45%, rgba(4, 10, 24, 0.62)), url(${data.backgroundImageUrl})`,
+          backgroundImage: `linear-gradient(115deg, rgba(4, 10, 24, 0.74), rgba(4, 10, 24, 0.26) 50%, rgba(4, 10, 24, 0.54)), url(${data.backgroundImageUrl})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="px-6 pb-7 pt-14 md:px-12 md:pb-10 md:pt-20">
+        <div className="px-6 pb-3 pt-24 md:-ml-[15px] md:px-12 md:pb-4 md:pt-24">
           <motion.h1
             variants={item}
-            className="max-w-3xl font-[family-name:var(--font-space-grotesk)] text-4xl font-bold leading-tight text-white md:text-6xl"
+            className="max-w-2xl font-[family-name:var(--font-space-grotesk)] text-3xl font-bold uppercase leading-[1.03] text-white md:text-[46px]"
           >
             {data.headline}
           </motion.h1>
 
-          <motion.p variants={item} className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 md:text-lg">
+          <motion.p variants={item} className="mt-4 max-w-xl text-lg leading-tight text-amber-300 md:text-[31px]">
             {data.subheadline}
           </motion.p>
 
-          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div variants={item} className="mt-2 flex flex-wrap items-center gap-3">
             {data.buttons.map((button) => {
               const isPrimary = button.variant === "primary";
               return (
@@ -93,7 +93,7 @@ export default function Hero() {
 
           <motion.div
             variants={container}
-            className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-5 grid w-full max-w-[680px] grid-cols-4 gap-0"
             initial="hidden"
             animate="show"
           >
@@ -101,10 +101,14 @@ export default function Hero() {
               const Icon = featureIcons[feature.icon as keyof typeof featureIcons] ?? Globe2;
 
               return (
-                <motion.div key={feature.title} variants={item} className={`${GLASSMORPHISM_CLASS} p-4`}>
-                  <Icon className="h-5 w-5 text-amber-300" />
-                  <h3 className="mt-3 text-sm font-semibold text-white">{feature.title}</h3>
-                  <p className="mt-1 text-xs text-slate-300">{feature.description}</p>
+                <motion.div
+                  key={feature.title}
+                  variants={item}
+                  className="border-r border-white/18 px-1.5 py-0.5 last:border-r-0"
+                >
+                  <Icon className="h-3 w-3 text-amber-300" />
+                  <h3 className="mt-1 text-[9px] font-semibold uppercase tracking-[0.07em] text-white">{feature.title}</h3>
+                  <p className="mt-0.5 text-[9px] leading-tight text-slate-200">{feature.description}</p>
                 </motion.div>
               );
             })}

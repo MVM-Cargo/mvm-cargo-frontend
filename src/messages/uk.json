@@ -199,6 +199,8 @@
     "network": {
       "sectionTitle": "Морські маршрути та наша мережа",
       "mapImageUrl": "https://placehold.co/1600x700/1a1a1a/ffffff?text=Network+Map",
+      "seaRoutesImageUrl": "/images/sea_routes.png",
+      "networkImageUrl": "/images/network.png",
       "seaRoutes": {
         "title": "Морські маршрути",
         "description": "З Одеси та термінальних портів до ключових портів призначення по всьому світу."
