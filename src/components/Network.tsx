@@ -58,17 +58,13 @@ export default function Network() {
         className="relative overflow-hidden"
       >
         <div
-          className="absolute inset-0 opacity-55"
+          className="absolute inset-0"
           style={{
             backgroundImage: `url(${networkImageUrl})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#102342]/62 via-[#102342]/30 to-[#102342]/70" />
-        <div className="relative z-10 px-5 py-4">
-          <h3 className="text-sm font-bold uppercase md:text-base">{data.ourNetwork.title}</h3>
-        </div>
       </motion.div>
     </section>
   );
