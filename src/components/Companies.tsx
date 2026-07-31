@@ -2,9 +2,11 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import GlassCard from "@/src/components/ui/GlassCard";
+import { handleAnchorClick } from "@/src/lib/smoothScroll";
 
 type CompaniesData = {
   sectionTitle: string;
@@ -36,14 +38,15 @@ export default function Companies() {
             whileHover={{ y: -6 }}
           >
             <GlassCard className="relative h-full overflow-hidden rounded-none border-x-0 border-y-0 p-5 shadow-none">
-              <div
-                className="absolute inset-0 opacity-55"
-                style={{
-                  backgroundImage: `url(${company.backgroundImageUrl})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }}
-              />
+              <div className="absolute inset-0 opacity-55">
+                <Image
+                  src={company.backgroundImageUrl}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/22 to-[#05070d]/70" />
 
               <div className="relative z-10 flex h-full flex-col">
@@ -61,8 +64,10 @@ export default function Companies() {
 
                 <motion.a
                   href={company.button.href}
+                  onClick={handleAnchorClick}
                   className="mt-6 inline-flex w-fit items-center gap-2 rounded-none border border-amber-300/45 bg-amber-500/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-amber-100"
                   whileHover={{ x: 3 }}
+                  whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 310, damping: 18 }}
                 >
                   {company.button.label}

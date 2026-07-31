@@ -164,35 +164,83 @@
       "items": [
         {
           "icon": "train",
-          "title": "Rail Transport"
+          "title": "Rail Transport",
+          "preview": {
+            "title": "Rail Corridors",
+            "description": "Coordinated wagon fleets and terminal links moving bulk cargo across key Eurasian corridors.",
+            "imageUrl": "/images/logistic.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "wheat",
-          "title": "Grain Trading"
+          "title": "Grain Trading",
+          "preview": {
+            "title": "Grain Flows",
+            "description": "Origin-to-destination trading coverage with reliable offtake and quality-controlled supply chains.",
+            "imageUrl": "/images/trade.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "ship",
-          "title": "Sea Freight"
+          "title": "Sea Freight",
+          "preview": {
+            "title": "Sea Routes",
+            "description": "From Odessa and terminal ports to major destination ports worldwide.",
+            "imageUrl": "/images/sea_routes.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "truck",
-          "title": "Road Freight"
+          "title": "Road Freight",
+          "preview": {
+            "title": "European Road Network",
+            "description": "Flexible trucking capacity for first- and last-mile connections across European markets.",
+            "imageUrl": "/images/cargo.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "boxes",
-          "title": "Freight Forwarding"
+          "title": "Freight Forwarding",
+          "preview": {
+            "title": "Multimodal Forwarding",
+            "description": "End-to-end forwarding that syncs rail, sea, and road legs into one controlled movement plan.",
+            "imageUrl": "/images/cargo.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         },
         {
           "icon": "file",
-          "title": "Documentation"
+          "title": "Documentation",
+          "preview": {
+            "title": "Trade Documentation",
+            "description": "Accurate shipping, compliance, and trade paperwork prepared to keep cargo moving without delay.",
+            "imageUrl": "/images/trade.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "warehouse",
-          "title": "Storage Solutions"
+          "title": "Storage Solutions",
+          "preview": {
+            "title": "Storage & Terminals",
+            "description": "Strategic storage and terminal capacity that buffers supply, demand, and vessel schedules.",
+            "imageUrl": "/images/logistic.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         },
         {
           "icon": "shield",
-          "title": "Customs Support"
+          "title": "Customs Support",
+          "preview": {
+            "title": "Customs Clearance",
+            "description": "Hands-on customs support across borders to reduce friction and protect delivery timelines.",
+            "imageUrl": "/images/network.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         }
       ]
     },

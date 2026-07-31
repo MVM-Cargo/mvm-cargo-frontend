@@ -164,35 +164,83 @@
       "items": [
         {
           "icon": "train",
-          "title": "Залізничні перевезення"
+          "title": "Залізничні перевезення",
+          "preview": {
+            "title": "Залізничні коридори",
+            "description": "Скоординовані парки вагонів і термінальні зв’язки для насипних вантажів ключовими євразійськими коридорами.",
+            "imageUrl": "/images/logistic.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "wheat",
-          "title": "Торгівля зерном"
+          "title": "Торгівля зерном",
+          "preview": {
+            "title": "Зернові потоки",
+            "description": "Торгівля від походження до призначення з надійним збутом і контролем якості в ланцюгу постачання.",
+            "imageUrl": "/images/trade.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "ship",
-          "title": "Морські перевезення"
+          "title": "Морські перевезення",
+          "preview": {
+            "title": "Морські маршрути",
+            "description": "З Одеси та термінальних портів до ключових портів призначення по всьому світу.",
+            "imageUrl": "/images/sea_routes.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "truck",
-          "title": "Автоперевезення"
+          "title": "Автоперевезення",
+          "preview": {
+            "title": "Європейська автомережа",
+            "description": "Гнучкі автомобільні потужності для першої та останньої милі на європейських ринках.",
+            "imageUrl": "/images/cargo.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "boxes",
-          "title": "Експедирування"
+          "title": "Експедирування",
+          "preview": {
+            "title": "Мультимодальне експедирування",
+            "description": "Наскрізне експедирування, що синхронізує залізницю, море й авто в один контрольований план перевезення.",
+            "imageUrl": "/images/cargo.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         },
         {
           "icon": "file",
-          "title": "Документація"
+          "title": "Документація",
+          "preview": {
+            "title": "Торгова документація",
+            "description": "Точні супровідні, комплаєнс- і торгові документи, щоб вантаж рухався без затримок.",
+            "imageUrl": "/images/trade.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "warehouse",
-          "title": "Складські рішення"
+          "title": "Складські рішення",
+          "preview": {
+            "title": "Склади та термінали",
+            "description": "Стратегічні складські й термінальні потужності, що згладжують попит, пропозицію та розклад суден.",
+            "imageUrl": "/images/logistic.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         },
         {
           "icon": "shield",
-          "title": "Митна підтримка"
+          "title": "Митна підтримка",
+          "preview": {
+            "title": "Митне оформлення",
+            "description": "Практична митна підтримка на кордонах, щоб зменшити тертя й захистити строки доставки.",
+            "imageUrl": "/images/network.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         }
       ]
     },

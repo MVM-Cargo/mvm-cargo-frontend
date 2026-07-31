@@ -2,9 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Route } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-
-import GlassCard from "@/src/components/ui/GlassCard";
 
 type NetworkData = {
   sectionTitle: string;
@@ -32,14 +31,15 @@ export default function Network() {
         transition={{ duration: 0.45 }}
         className="relative overflow-hidden border-r border-white/15"
       >
-        <div
-          className="absolute inset-0 opacity-55"
-          style={{
-            backgroundImage: `url(${seaRoutesImageUrl})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
+        <div className="absolute inset-0 opacity-55">
+          <Image
+            src={seaRoutesImageUrl}
+            alt=""
+            fill
+            sizes="(max-width: 1024px) 100vw, 20vw"
+            className="object-cover"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a1730]/18 via-[#0a1730]/16 to-[#0a1730]/82" />
         <div className="relative z-10 flex h-full flex-col justify-between p-4">
           <div className="inline-flex items-center gap-2">
@@ -55,15 +55,14 @@ export default function Network() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.45, delay: 0.05 }}
-        className="relative overflow-hidden"
+        className="relative min-h-[220px] overflow-hidden"
       >
-        <div
-          className="absolute inset-0 opacity-55"
-          style={{
-            backgroundImage: `url(${networkImageUrl})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
+        <Image
+          src={networkImageUrl}
+          alt=""
+          fill
+          sizes="(max-width: 1024px) 100vw, 40vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#102342]/62 via-[#102342]/30 to-[#102342]/70" />
         <div className="relative z-10 px-5 py-4">

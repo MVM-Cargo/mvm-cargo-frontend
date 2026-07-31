@@ -2,9 +2,11 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Globe2, Ship, TrainFront, Wheat } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { GLASSMORPHISM_CLASS } from "@/src/components/ui/GlassCard";
+import { handleAnchorClick } from "@/src/lib/smoothScroll";
 
 type HeroData = {
   backgroundImageUrl: string;
@@ -51,13 +53,24 @@ export default function Hero() {
         initial="hidden"
         animate="show"
         className="relative overflow-hidden border border-white/15"
-        style={{
-          backgroundImage: `linear-gradient(115deg, rgba(4, 10, 24, 0.74), rgba(4, 10, 24, 0.26) 50%, rgba(4, 10, 24, 0.54)), url(${data.backgroundImageUrl})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
       >
-        <div className="px-6 pb-3 pt-24 md:-ml-[15px] md:px-12 md:pb-4 md:pt-24">
+        <Image
+          src={data.backgroundImageUrl}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(115deg, rgba(4, 10, 24, 0.74), rgba(4, 10, 24, 0.26) 50%, rgba(4, 10, 24, 0.54))",
+          }}
+        />
+
+        <div className="relative z-10 px-6 pb-3 pt-24 md:-ml-[15px] md:px-12 md:pb-4 md:pt-24">
           <motion.h1
             variants={item}
             className="max-w-2xl font-[family-name:var(--font-space-grotesk)] text-3xl font-bold uppercase leading-[1.03] text-white md:text-[46px]"
@@ -76,16 +89,22 @@ export default function Hero() {
                 <motion.a
                   key={button.label}
                   href={button.href}
-                  className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${isPrimary
-                    ? "bg-amber-500 text-slate-950 hover:bg-amber-400"
-                    : `${GLASSMORPHISM_CLASS} text-slate-100 hover:bg-white/10`
-                    }`}
-                  whileHover={{ y: -2, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  onClick={handleAnchorClick}
+                  className={`group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${
+                    isPrimary
+                      ? "bg-amber-500 text-slate-950 hover:bg-amber-400"
+                      : `${GLASSMORPHISM_CLASS} border-white/35 text-slate-100 hover:border-white/70 hover:bg-white/10`
+                  }`}
+                  whileHover={isPrimary ? { y: -2, scale: 1.02 } : { y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
                   {button.label}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight
+                    className={`h-4 w-4 transition-transform duration-300 ${
+                      isPrimary ? "" : "group-hover:translate-x-1"
+                    }`}
+                  />
                 </motion.a>
               );
             })}
