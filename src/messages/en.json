@@ -28,7 +28,7 @@
         },
         {
           "label": "Contacts",
-          "href": "#contacts"
+          "href": "/contact"
         }
       ],
       "languageSwitcher": {
@@ -36,7 +36,7 @@
       },
       "getInTouch": {
         "label": "Get in Touch",
-        "href": "#contacts"
+        "href": "/contact"
       }
     },
     "hero": {
@@ -73,17 +73,23 @@
         },
         {
           "label": "Get in Touch",
-          "href": "#contacts",
+          "href": "/contact",
           "variant": "secondary"
         }
       ]
     },
     "companies": {
       "sectionTitle": "Our Companies",
+      "modal": {
+        "closeLabel": "Close",
+        "coreCapabilitiesTitle": "Core Capabilities",
+        "performanceHighlightsTitle": "Strategic Performance Highlights"
+      },
       "items": [
         {
           "title": "MVM Trade",
           "subtitle": "Grain Trading",
+          "serviceKey": "trade",
           "backgroundImageUrl": "/images/trade.png",
           "bullets": [
             "Export of grain and oilseeds",
@@ -91,13 +97,27 @@
             "Supply chain reliability"
           ],
           "button": {
-            "label": "Learn More",
-            "href": "#"
+            "label": "Learn More"
+          },
+          "details": {
+            "description": "Origin-to-destination grain and oilseed trading built for reliable offtake, quality control, and market agility.",
+            "coreCapabilities": [
+              "Export programs for wheat, corn, barley, and oilseeds",
+              "Structured contracts with transparent quality specifications",
+              "Buyer matching across Europe, MENA, and Asia",
+              "Integrated logistics coordination from silo to vessel"
+            ],
+            "performanceHighlights": [
+              "Trusted offtake capacity across 10+ destination markets",
+              "Quality-assured supply chains with documented grade control",
+              "Fast commercial response from inquiry to fixture"
+            ]
           }
         },
         {
           "title": "MVM Logistics",
           "subtitle": "Rail Freight Solutions",
+          "serviceKey": "logistics",
           "backgroundImageUrl": "/images/logistic.png",
           "bullets": [
             "Rail transportation services",
@@ -105,13 +125,27 @@
             "Fleet coordination"
           ],
           "button": {
-            "label": "Learn More",
-            "href": "#"
+            "label": "Learn More"
+          },
+          "details": {
+            "description": "Rail-first freight solutions connecting agricultural origins to ports and inland hubs with disciplined fleet and terminal control.",
+            "coreCapabilities": [
+              "Bulk rail transportation across key Eurasian corridors",
+              "Terminal handling and wagon turnaround management",
+              "Fleet planning, allocation, and live coordination",
+              "Synchronized rail-to-port handover for vessel loading"
+            ],
+            "performanceHighlights": [
+              "10,000+ wagons in coordinated operational coverage",
+              "15+ port terminals in the active service network",
+              "24/7 operational desk for schedule-critical cargo"
+            ]
           }
         },
         {
           "title": "MVM Cargo",
           "subtitle": "European Logistics",
+          "serviceKey": "cargo",
           "backgroundImageUrl": "/images/cargo.png",
           "bullets": [
             "Road freight across Europe",
@@ -119,11 +153,118 @@
             "Customs and documentation"
           ],
           "button": {
-            "label": "Learn More",
-            "href": "#"
+            "label": "Learn More"
+          },
+          "details": {
+            "description": "European road freight and multimodal forwarding that keeps first-mile, long-haul, and last-mile movements under one controlled plan.",
+            "coreCapabilities": [
+              "FTL and flexible trucking capacity across Europe",
+              "Multimodal forwarding combining road, rail, and sea",
+              "Customs brokerage and trade documentation support",
+              "Door-to-door visibility with proactive exception handling"
+            ],
+            "performanceHighlights": [
+              "Coverage across major European logistics corridors",
+              "Customs-ready paperwork that protects delivery timelines",
+              "Single-window coordination for complex multimodal moves"
+            ]
           }
         }
       ]
+    },
+    "contact": {
+      "eyebrow": "Freight Intake",
+      "title": "Request a Freight Quote",
+      "subtitle": "Share your cargo details and our desk will respond with a structured routing and rate proposal.",
+      "form": {
+        "inquiryType": {
+          "label": "Inquiry Type",
+          "placeholder": "Please Choose",
+          "options": [
+            { "value": "freight-quote", "label": "Freight Quote" },
+            { "value": "trade-inquiry", "label": "Grain Trade Inquiry" },
+            { "value": "partnership", "label": "Partnership" },
+            { "value": "general", "label": "General Inquiry" }
+          ]
+        },
+        "cargoDescription": {
+          "label": "Describe Your Cargo*",
+          "placeholder": "Commodity, volume, packaging, and any special handling notes"
+        },
+        "serviceType": {
+          "label": "Service Type",
+          "placeholder": "Please Choose",
+          "options": [
+            { "value": "trade", "label": "MVM Trade — Grain Trading" },
+            { "value": "logistics", "label": "MVM Logistics — Rail Freight" },
+            { "value": "cargo", "label": "MVM Cargo — European Logistics" }
+          ]
+        },
+        "shipFrom": {
+          "label": "Ship From*",
+          "placeholder": "Origin city, country, or terminal"
+        },
+        "shipTo": {
+          "label": "Ship To*",
+          "placeholder": "Destination city, country, or port"
+        },
+        "name": {
+          "label": "Full Name",
+          "placeholder": "Your name"
+        },
+        "email": {
+          "label": "Corporate Email",
+          "placeholder": "name@company.com"
+        },
+        "company": {
+          "label": "Company Name",
+          "placeholder": "Legal or trading name"
+        },
+        "otherContact": {
+          "label": "Other Contact Info",
+          "placeholder": "Please Choose",
+          "usernamePlaceholder": "Please enter username/phone",
+          "options": [
+            { "value": "whatsapp", "label": "WhatsApp" },
+            { "value": "telegram", "label": "Telegram" },
+            { "value": "wechat", "label": "WeChat" }
+          ]
+        },
+        "message": {
+          "label": "Message",
+          "placeholder": "Additional commercial or operational details"
+        },
+        "submit": "Submit Freight Request",
+        "submitting": "Sending Request…",
+        "successTitle": "Request received",
+        "successBody": "Thank you. Our freight desk will review your intake and follow up shortly.",
+        "requiredError": "Please complete all required fields."
+      },
+      "sidebar": {
+        "title": "Instant Channels",
+        "description": "Prefer a direct line? Reach the MVM desk through messenger, phone, or secure email.",
+        "whatsapp": {
+          "label": "WhatsApp Business",
+          "description": "Start a freight conversation with our operations desk.",
+          "cta": "Message on WhatsApp",
+          "template": "Hi MVM, I would like to request a freight quote."
+        },
+        "telegram": {
+          "label": "Telegram Agent",
+          "description": "Direct handling path for active cargo and trade inquiries.",
+          "cta": "Open Telegram",
+          "username": "mvmgroup"
+        },
+        "phone": {
+          "label": "International Telephone",
+          "cta": "Call Now"
+        },
+        "email": {
+          "label": "Corporate Secure Email",
+          "cta": "Send Email"
+        }
+      },
+      "backHome": "Back to Home"
     },
     "stats": {
       "items": [
@@ -269,7 +410,7 @@
       "location": "Valencia, Spain",
       "contactButton": {
         "label": "Contact Us",
-        "href": "#contacts"
+        "href": "/contact"
       }
     }
   }

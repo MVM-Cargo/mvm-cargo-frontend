@@ -3,10 +3,10 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Globe2, Ship, TrainFront, Wheat } from "lucide-react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { GLASSMORPHISM_CLASS } from "@/src/components/ui/GlassCard";
-import { handleAnchorClick } from "@/src/lib/smoothScroll";
+import { handleAnchorClick, withLocaleHref } from "@/src/lib/smoothScroll";
 
 type HeroData = {
   backgroundImageUrl: string;
@@ -42,6 +42,7 @@ const item = {
 
 export default function Hero() {
   const t = useTranslations();
+  const locale = useLocale();
 
   // TODO: HARDCODED_DATA - Find and replace real links/texts/images in src/messages/en.json
   const data = t.raw("HardcodedData.hero") as HeroData;
@@ -85,11 +86,12 @@ export default function Hero() {
           <motion.div variants={item} className="mt-2 flex flex-wrap items-center gap-3">
             {data.buttons.map((button) => {
               const isPrimary = button.variant === "primary";
+              const href = withLocaleHref(button.href, locale);
               return (
                 <motion.a
                   key={button.label}
-                  href={button.href}
-                  onClick={handleAnchorClick}
+                  href={href}
+                  onClick={href.startsWith("#") ? handleAnchorClick : undefined}
                   className={`group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${
                     isPrimary
                       ? "bg-amber-500 text-slate-950 hover:bg-amber-400"

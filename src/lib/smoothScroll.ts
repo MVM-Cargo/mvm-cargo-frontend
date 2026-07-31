@@ -41,3 +41,21 @@ export function handleAnchorClick(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
   smoothScrollToId(href.slice(1));
 }
+
+/** Prefix app routes with the active locale; leave hashes and absolute URLs untouched. */
+export function withLocaleHref(href: string, locale: string) {
+  if (
+    !href ||
+    href.startsWith("#") ||
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:")
+  ) {
+    return href;
+  }
+
+  if (href === `/${locale}` || href.startsWith(`/${locale}/`)) return href;
+  if (href.startsWith("/")) return `/${locale}${href}`;
+  return `/${locale}/${href}`;
+}

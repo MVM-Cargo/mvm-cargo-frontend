@@ -2,11 +2,11 @@
 
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, SendHorizonal } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import GlassCard from "@/src/components/ui/GlassCard";
-import { handleAnchorClick } from "@/src/lib/smoothScroll";
+import { withLocaleHref } from "@/src/lib/smoothScroll";
 
 type FooterData = {
   logo: { primary: string; secondary: string };
@@ -19,6 +19,7 @@ type FooterData = {
 
 export default function Footer() {
   const t = useTranslations();
+  const locale = useLocale();
   const [highlighted, setHighlighted] = useState(false);
 
   // TODO: HARDCODED_DATA - Find and replace real links/texts/images in src/messages/en.json
@@ -75,8 +76,7 @@ export default function Footer() {
           </div>
 
           <motion.a
-            href={data.contactButton.href}
-            onClick={handleAnchorClick}
+            href={withLocaleHref(data.contactButton.href, locale)}
             className="inline-flex items-center justify-center gap-2 rounded-none border border-amber-300/55 bg-amber-500/15 px-5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-amber-100"
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
