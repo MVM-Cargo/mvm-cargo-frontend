@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Globe } from "lucide-react";
 
 import GlassCard, { GLASSMORPHISM_CLASS } from "@/src/components/ui/GlassCard";
+import { handleAnchorClick, withLocaleHref } from "@/src/lib/smoothScroll";
 
 type HeaderData = {
   logo: { primary: string; secondary: string };
@@ -36,6 +37,7 @@ export default function Header() {
 
   const targetLocale = locale === "en" ? "uk" : "en";
   const localeHref = withLocalePath(pathname, targetLocale);
+  const onHome = pathname === `/${locale}` || pathname === `/${locale}/`;
 
   return (
     <header className="section-shell relative z-50 -mb-[70px] pt-3">
@@ -49,17 +51,25 @@ export default function Header() {
           </div>
 
           <nav className="hidden flex-1 items-center justify-center gap-6 lg:flex">
-            {data.links.map((item) => (
-              <motion.a
-                key={item.label}
-                href={item.href}
-                className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-100/90 transition-colors hover:text-white"
-                whileHover={{ y: -2 }}
-                transition={{ type: "spring", stiffness: 360, damping: 20 }}
-              >
-                {item.label}
-              </motion.a>
-            ))}
+            {data.links.map((item) => {
+              const href =
+                item.href.startsWith("#") && !onHome
+                  ? `/${locale}${item.href}`
+                  : withLocaleHref(item.href, locale);
+              return (
+                <motion.a
+                  key={item.label}
+                  href={href}
+                  onClick={href.startsWith("#") ? handleAnchorClick : undefined}
+                  className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-100/90 transition-colors hover:text-white"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                >
+                  {item.label}
+                </motion.a>
+              );
+            })}
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
@@ -73,14 +83,14 @@ export default function Header() {
             </Link>
 
             <motion.a
-              href={data.getInTouch.href}
-              className="inline-flex items-center gap-2 rounded-md border border-amber-300/55 bg-amber-500/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-100"
+              href={withLocaleHref(data.getInTouch.href, locale)}
+              className="group inline-flex items-center gap-2 rounded-md border border-amber-300/55 bg-amber-500/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-100"
               whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
+              whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 320, damping: 18 }}
             >
               {data.getInTouch.label}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </motion.a>
           </div>
         </div>

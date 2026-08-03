@@ -1,8 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
 import { Anchor, Building2, Globe2, ShieldCheck, TrainFront, Users2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 
 import GlassCard from "@/src/components/ui/GlassCard";
 
@@ -18,6 +19,71 @@ const statsIcons = {
   train: TrainFront,
   users: Users2,
 } as const;
+
+function parseStatValue(value: string) {
+  if (value.includes("/")) {
+    return { kind: "static" as const, display: value };
+  }
+
+  const match = value.match(/^([\d\s]+)(.*)$/);
+  if (!match) {
+    return { kind: "static" as const, display: value };
+  }
+
+  const numeric = Number(match[1].replace(/\s/g, ""));
+  if (Number.isNaN(numeric)) {
+    return { kind: "static" as const, display: value };
+  }
+
+  return {
+    kind: "numeric" as const,
+    target: numeric,
+    suffix: match[2] ?? "",
+    spaced: /\s/.test(match[1]),
+  };
+}
+
+function formatCount(value: number, spaced: boolean) {
+  const rounded = Math.round(value);
+  if (!spaced) return String(rounded);
+  return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+function AnimatedStatValue({ value }: { value: string }) {
+  const parsed = parseStatValue(value);
+  const target = parsed.kind === "numeric" ? parsed.target : 0;
+  const suffix = parsed.kind === "numeric" ? parsed.suffix : "";
+  const spaced = parsed.kind === "numeric" ? parsed.spaced : false;
+  const ref = useRef<HTMLParagraphElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const motionValue = useMotionValue(0);
+  const display = useTransform(motionValue, (latest) => `${formatCount(latest, spaced)}${suffix}`);
+
+  useEffect(() => {
+    if (!inView || parsed.kind !== "numeric") return;
+
+    const controls = animate(motionValue, target, {
+      duration: 1.5,
+      ease: "easeOut",
+    });
+
+    return controls.stop;
+  }, [inView, motionValue, parsed.kind, target]);
+
+  if (parsed.kind === "static") {
+    return (
+      <p ref={ref} className="mt-1.5 text-[30px] font-bold leading-none text-white">
+        {value}
+      </p>
+    );
+  }
+
+  return (
+    <motion.p ref={ref} className="mt-1.5 text-[30px] font-bold leading-none text-white">
+      {display}
+    </motion.p>
+  );
+}
 
 export default function Stats() {
   const t = useTranslations();
@@ -41,7 +107,7 @@ export default function Stats() {
               className="border-r border-white/15 bg-transparent px-3 py-3 text-center last:border-r-0"
             >
               <Icon className="mx-auto h-5 w-5 text-slate-100" />
-              <p className="mt-1.5 text-[30px] font-bold leading-none text-white">{stat.value}</p>
+              <AnimatedStatValue value={stat.value} />
               <p className="text-[10px] uppercase tracking-[0.12em] text-slate-300">{stat.label}</p>
             </motion.div>
           );

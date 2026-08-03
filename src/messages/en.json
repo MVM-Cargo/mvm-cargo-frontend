@@ -28,7 +28,7 @@
         },
         {
           "label": "Contacts",
-          "href": "#contacts"
+          "href": "/contact"
         }
       ],
       "languageSwitcher": {
@@ -36,7 +36,7 @@
       },
       "getInTouch": {
         "label": "Get in Touch",
-        "href": "#contacts"
+        "href": "/contact"
       }
     },
     "hero": {
@@ -73,17 +73,23 @@
         },
         {
           "label": "Get in Touch",
-          "href": "#contacts",
+          "href": "/contact",
           "variant": "secondary"
         }
       ]
     },
     "companies": {
       "sectionTitle": "Our Companies",
+      "modal": {
+        "closeLabel": "Close",
+        "coreCapabilitiesTitle": "Core Capabilities",
+        "performanceHighlightsTitle": "Strategic Performance Highlights"
+      },
       "items": [
         {
           "title": "MVM Trade",
           "subtitle": "Grain Trading",
+          "serviceKey": "trade",
           "backgroundImageUrl": "/images/trade.png",
           "bullets": [
             "Export of grain and oilseeds",
@@ -91,13 +97,27 @@
             "Supply chain reliability"
           ],
           "button": {
-            "label": "Learn More",
-            "href": "#"
+            "label": "Learn More"
+          },
+          "details": {
+            "description": "Origin-to-destination grain and oilseed trading built for reliable offtake, quality control, and market agility.",
+            "coreCapabilities": [
+              "Export programs for wheat, corn, barley, and oilseeds",
+              "Structured contracts with transparent quality specifications",
+              "Buyer matching across Europe, MENA, and Asia",
+              "Integrated logistics coordination from silo to vessel"
+            ],
+            "performanceHighlights": [
+              "Trusted offtake capacity across 10+ destination markets",
+              "Quality-assured supply chains with documented grade control",
+              "Fast commercial response from inquiry to fixture"
+            ]
           }
         },
         {
           "title": "MVM Logistics",
           "subtitle": "Rail Freight Solutions",
+          "serviceKey": "logistics",
           "backgroundImageUrl": "/images/logistic.png",
           "bullets": [
             "Rail transportation services",
@@ -105,13 +125,27 @@
             "Fleet coordination"
           ],
           "button": {
-            "label": "Learn More",
-            "href": "#"
+            "label": "Learn More"
+          },
+          "details": {
+            "description": "Rail-first freight solutions connecting agricultural origins to ports and inland hubs with disciplined fleet and terminal control.",
+            "coreCapabilities": [
+              "Bulk rail transportation across key Eurasian corridors",
+              "Terminal handling and wagon turnaround management",
+              "Fleet planning, allocation, and live coordination",
+              "Synchronized rail-to-port handover for vessel loading"
+            ],
+            "performanceHighlights": [
+              "10,000+ wagons in coordinated operational coverage",
+              "15+ port terminals in the active service network",
+              "24/7 operational desk for schedule-critical cargo"
+            ]
           }
         },
         {
           "title": "MVM Cargo",
           "subtitle": "European Logistics",
+          "serviceKey": "cargo",
           "backgroundImageUrl": "/images/cargo.png",
           "bullets": [
             "Road freight across Europe",
@@ -119,11 +153,150 @@
             "Customs and documentation"
           ],
           "button": {
-            "label": "Learn More",
-            "href": "#"
+            "label": "Learn More"
+          },
+          "details": {
+            "description": "European road freight and multimodal forwarding that keeps first-mile, long-haul, and last-mile movements under one controlled plan.",
+            "coreCapabilities": [
+              "FTL and flexible trucking capacity across Europe",
+              "Multimodal forwarding combining road, rail, and sea",
+              "Customs brokerage and trade documentation support",
+              "Door-to-door visibility with proactive exception handling"
+            ],
+            "performanceHighlights": [
+              "Coverage across major European logistics corridors",
+              "Customs-ready paperwork that protects delivery timelines",
+              "Single-window coordination for complex multimodal moves"
+            ]
           }
         }
       ]
+    },
+    "contact": {
+      "eyebrow": "Freight Intake",
+      "title": "Get in Touch",
+      "subtitle": "Tell us whether you need delivery for cargo you already own, or want MVM to source grain and deliver it to your destination.",
+      "form": {
+        "requestMode": {
+          "label": "How can we help?*",
+          "options": [
+            {
+              "value": "delivery",
+              "label": "I already have grain — need delivery",
+              "description": "You know the pickup origin. We arrange transport to your destination."
+            },
+            {
+              "value": "buy",
+              "label": "I want to buy grain — source & deliver",
+              "description": "You know the destination and commodity. MVM handles sourcing and logistics."
+            }
+          ]
+        },
+        "inquiryType": {
+          "label": "Inquiry Type",
+          "placeholder": "Please Choose",
+          "options": [
+            { "value": "freight-quote", "label": "Freight Quote" },
+            { "value": "trade-inquiry", "label": "Grain Trade Inquiry" },
+            { "value": "partnership", "label": "Partnership" },
+            { "value": "general", "label": "General Inquiry" }
+          ]
+        },
+        "commodity": {
+          "label": "Commodity / Position*",
+          "placeholder": "Please Choose",
+          "options": [
+            { "value": "wheat", "label": "Wheat" },
+            { "value": "corn", "label": "Corn (Kukuruza)" },
+            { "value": "barley", "label": "Barley" },
+            { "value": "oilseeds", "label": "Oilseeds" },
+            { "value": "other", "label": "Other" }
+          ]
+        },
+        "volume": {
+          "label": "Volume",
+          "placeholder": "e.g. 5,000 MT"
+        },
+        "cargoDescription": {
+          "label": "Describe Your Cargo*",
+          "placeholder": "Commodity, volume, packaging, and any special handling notes"
+        },
+        "serviceType": {
+          "label": "Service Type",
+          "placeholder": "Please Choose",
+          "options": [
+            { "value": "trade", "label": "MVM Trade — Grain Trading" },
+            { "value": "logistics", "label": "MVM Logistics — Rail Freight" },
+            { "value": "cargo", "label": "MVM Cargo — European Logistics" }
+          ]
+        },
+        "shipFrom": {
+          "label": "Ship From*",
+          "placeholder": "Origin city, country, or terminal"
+        },
+        "shipFromHandled": "Pickup origin will be arranged by MVM after we confirm supply.",
+        "shipTo": {
+          "label": "Ship To*",
+          "placeholder": "Destination city, country, or port"
+        },
+        "name": {
+          "label": "Full Name",
+          "placeholder": "Your name"
+        },
+        "email": {
+          "label": "Corporate Email",
+          "placeholder": "name@company.com"
+        },
+        "company": {
+          "label": "Company Name",
+          "placeholder": "Legal or trading name"
+        },
+        "otherContact": {
+          "label": "Other Contact Info",
+          "placeholder": "Please Choose",
+          "usernamePlaceholder": "Please enter username/phone",
+          "options": [
+            { "value": "whatsapp", "label": "WhatsApp" },
+            { "value": "telegram", "label": "Telegram" },
+            { "value": "wechat", "label": "WeChat" }
+          ]
+        },
+        "message": {
+          "label": "Message",
+          "placeholder": "Additional commercial or operational details"
+        },
+        "submit": "Submit Request",
+        "submitting": "Sending Request…",
+        "successTitle": "Request received",
+        "successBody": "Thank you. Our desk will review your request and follow up shortly.",
+        "requiredError": "Please complete all required fields for your selected request type."
+      },
+      "sidebar": {
+        "title": "Instant Channels",
+        "description": "Prefer a direct line? Reach the MVM desk through messenger, phone, or secure email.",
+        "whatsapp": {
+          "label": "WhatsApp Group",
+          "description": "Join our operations group — operators will take your inquiry.",
+          "cta": "Open WhatsApp",
+          "href": "https://chat.whatsapp.com/REPLACE_WITH_INVITE",
+          "template": "Hi MVM, I would like to request a freight quote."
+        },
+        "telegram": {
+          "label": "Telegram Channel",
+          "description": "Open the MVM group — operators will handle active cargo and trade inquiries.",
+          "cta": "Open Telegram",
+          "href": "https://t.me/mvmgroup"
+        },
+        "phone": {
+          "label": "International Telephone",
+          "cta": "Call Now"
+        },
+        "email": {
+          "label": "Corporate Secure Email",
+          "cta": "Send Email"
+        }
+      },
+      "backHome": "Back to Home"
     },
     "stats": {
       "items": [
@@ -164,35 +337,83 @@
       "items": [
         {
           "icon": "train",
-          "title": "Rail Transport"
+          "title": "Rail Transport",
+          "preview": {
+            "title": "Rail Corridors",
+            "description": "Coordinated wagon fleets and terminal links moving bulk cargo across key Eurasian corridors.",
+            "imageUrl": "/images/logistic.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "wheat",
-          "title": "Grain Trading"
+          "title": "Grain Trading",
+          "preview": {
+            "title": "Grain Flows",
+            "description": "Origin-to-destination trading coverage with reliable offtake and quality-controlled supply chains.",
+            "imageUrl": "/images/trade.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "ship",
-          "title": "Sea Freight"
+          "title": "Sea Freight",
+          "preview": {
+            "title": "Sea Routes",
+            "description": "From Odessa and terminal ports to major destination ports worldwide.",
+            "imageUrl": "/images/sea_routes.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "truck",
-          "title": "Road Freight"
+          "title": "Road Freight",
+          "preview": {
+            "title": "European Road Network",
+            "description": "Flexible trucking capacity for first- and last-mile connections across European markets.",
+            "imageUrl": "/images/cargo.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "boxes",
-          "title": "Freight Forwarding"
+          "title": "Freight Forwarding",
+          "preview": {
+            "title": "Multimodal Forwarding",
+            "description": "End-to-end forwarding that syncs rail, sea, and road legs into one controlled movement plan.",
+            "imageUrl": "/images/cargo.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         },
         {
           "icon": "file",
-          "title": "Documentation"
+          "title": "Documentation",
+          "preview": {
+            "title": "Trade Documentation",
+            "description": "Accurate shipping, compliance, and trade paperwork prepared to keep cargo moving without delay.",
+            "imageUrl": "/images/trade.png",
+            "mapImageUrl": "/images/network.png"
+          }
         },
         {
           "icon": "warehouse",
-          "title": "Storage Solutions"
+          "title": "Storage Solutions",
+          "preview": {
+            "title": "Storage & Terminals",
+            "description": "Strategic storage and terminal capacity that buffers supply, demand, and vessel schedules.",
+            "imageUrl": "/images/logistic.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         },
         {
           "icon": "shield",
-          "title": "Customs Support"
+          "title": "Customs Support",
+          "preview": {
+            "title": "Customs Clearance",
+            "description": "Hands-on customs support across borders to reduce friction and protect delivery timelines.",
+            "imageUrl": "/images/network.png",
+            "mapImageUrl": "/images/sea_routes.png"
+          }
         }
       ]
     },
@@ -217,11 +438,11 @@
       },
       "tagline": "Moving Value Across Markets",
       "phone": "+34 600 000 000",
-      "email": "info@mvmgroup.com",
+      "email": "office@mvmcargo.com",
       "location": "Valencia, Spain",
       "contactButton": {
         "label": "Contact Us",
-        "href": "#contacts"
+        "href": "/contact"
       }
     }
   }
