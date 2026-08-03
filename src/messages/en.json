@@ -174,9 +174,24 @@
     },
     "contact": {
       "eyebrow": "Freight Intake",
-      "title": "Request a Freight Quote",
-      "subtitle": "Share your cargo details and our desk will respond with a structured routing and rate proposal.",
+      "title": "Get in Touch",
+      "subtitle": "Tell us whether you need delivery for cargo you already own, or want MVM to source grain and deliver it to your destination.",
       "form": {
+        "requestMode": {
+          "label": "How can we help?*",
+          "options": [
+            {
+              "value": "delivery",
+              "label": "I already have grain — need delivery",
+              "description": "You know the pickup origin. We arrange transport to your destination."
+            },
+            {
+              "value": "buy",
+              "label": "I want to buy grain — source & deliver",
+              "description": "You know the destination and commodity. MVM handles sourcing and logistics."
+            }
+          ]
+        },
         "inquiryType": {
           "label": "Inquiry Type",
           "placeholder": "Please Choose",
@@ -186,6 +201,21 @@
             { "value": "partnership", "label": "Partnership" },
             { "value": "general", "label": "General Inquiry" }
           ]
+        },
+        "commodity": {
+          "label": "Commodity / Position*",
+          "placeholder": "Please Choose",
+          "options": [
+            { "value": "wheat", "label": "Wheat" },
+            { "value": "corn", "label": "Corn (Kukuruza)" },
+            { "value": "barley", "label": "Barley" },
+            { "value": "oilseeds", "label": "Oilseeds" },
+            { "value": "other", "label": "Other" }
+          ]
+        },
+        "volume": {
+          "label": "Volume",
+          "placeholder": "e.g. 5,000 MT"
         },
         "cargoDescription": {
           "label": "Describe Your Cargo*",
@@ -204,6 +234,7 @@
           "label": "Ship From*",
           "placeholder": "Origin city, country, or terminal"
         },
+        "shipFromHandled": "Pickup origin will be arranged by MVM after we confirm supply.",
         "shipTo": {
           "label": "Ship To*",
           "placeholder": "Destination city, country, or port"
@@ -234,26 +265,27 @@
           "label": "Message",
           "placeholder": "Additional commercial or operational details"
         },
-        "submit": "Submit Freight Request",
+        "submit": "Submit Request",
         "submitting": "Sending Request…",
         "successTitle": "Request received",
-        "successBody": "Thank you. Our freight desk will review your intake and follow up shortly.",
-        "requiredError": "Please complete all required fields."
+        "successBody": "Thank you. Our desk will review your request and follow up shortly.",
+        "requiredError": "Please complete all required fields for your selected request type."
       },
       "sidebar": {
         "title": "Instant Channels",
         "description": "Prefer a direct line? Reach the MVM desk through messenger, phone, or secure email.",
         "whatsapp": {
-          "label": "WhatsApp Business",
-          "description": "Start a freight conversation with our operations desk.",
-          "cta": "Message on WhatsApp",
+          "label": "WhatsApp Group",
+          "description": "Join our operations group — operators will take your inquiry.",
+          "cta": "Open WhatsApp",
+          "href": "https://chat.whatsapp.com/REPLACE_WITH_INVITE",
           "template": "Hi MVM, I would like to request a freight quote."
         },
         "telegram": {
-          "label": "Telegram Agent",
-          "description": "Direct handling path for active cargo and trade inquiries.",
+          "label": "Telegram Channel",
+          "description": "Open the MVM group — operators will handle active cargo and trade inquiries.",
           "cta": "Open Telegram",
-          "username": "mvmgroup"
+          "href": "https://t.me/mvmgroup"
         },
         "phone": {
           "label": "International Telephone",
@@ -406,7 +438,7 @@
       },
       "tagline": "Moving Value Across Markets",
       "phone": "+34 600 000 000",
-      "email": "info@mvmgroup.com",
+      "email": "office@mvmcargo.com",
       "location": "Valencia, Spain",
       "contactButton": {
         "label": "Contact Us",

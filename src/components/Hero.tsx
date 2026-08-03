@@ -74,12 +74,12 @@ export default function Hero() {
         <div className="relative z-10 px-6 pb-3 pt-24 md:-ml-[15px] md:px-12 md:pb-4 md:pt-24">
           <motion.h1
             variants={item}
-            className="max-w-2xl font-[family-name:var(--font-space-grotesk)] text-3xl font-bold uppercase leading-[1.03] text-white md:text-[46px]"
+            className="max-w-2xl font-[family-name:var(--font-space-grotesk)] text-2xl font-bold uppercase leading-[1.03] text-white md:text-[40px]"
           >
             {data.headline}
           </motion.h1>
 
-          <motion.p variants={item} className="mt-4 max-w-xl text-lg leading-tight text-amber-300 md:text-[31px]">
+          <motion.p variants={item} className="mt-4 max-w-xl text-base leading-tight text-amber-300 md:text-[27px]">
             {data.subheadline}
           </motion.p>
 

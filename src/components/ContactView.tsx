@@ -17,17 +17,22 @@ import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from "re
 import GlassCard from "@/src/components/ui/GlassCard";
 import Header from "@/src/components/Header";
 
-type FieldOption = { value: string; label: string };
+type FieldOption = { value: string; label: string; description?: string };
+type RequestMode = "delivery" | "buy" | "";
 
 type ContactData = {
   eyebrow: string;
   title: string;
   subtitle: string;
   form: {
+    requestMode: { label: string; options: FieldOption[] };
     inquiryType: { label: string; placeholder: string; options: FieldOption[] };
+    commodity: { label: string; placeholder: string; options: FieldOption[] };
+    volume: { label: string; placeholder: string };
     cargoDescription: { label: string; placeholder: string };
     serviceType: { label: string; placeholder: string; options: FieldOption[] };
     shipFrom: { label: string; placeholder: string };
+    shipFromHandled: string;
     shipTo: { label: string; placeholder: string };
     name: { label: string; placeholder: string };
     email: { label: string; placeholder: string };
@@ -48,8 +53,8 @@ type ContactData = {
   sidebar: {
     title: string;
     description: string;
-    whatsapp: { label: string; description: string; cta: string; template: string };
-    telegram: { label: string; description: string; cta: string; username: string };
+    whatsapp: { label: string; description: string; cta: string; href: string; template: string };
+    telegram: { label: string; description: string; cta: string; href: string };
     phone: { label: string; cta: string };
     email: { label: string; cta: string };
   };
@@ -70,11 +75,6 @@ function toTelHref(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
 
-function toWhatsAppHref(phone: string, template: string) {
-  const digits = phone.replace(/\D/g, "");
-  return `https://wa.me/${digits}?text=${encodeURIComponent(template)}`;
-}
-
 function FieldShell({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={className}>{children}</div>;
 }
@@ -91,7 +91,10 @@ export default function ContactView({ initialService = "" }: { initialService?: 
     return match?.value ?? "";
   }, [initialService, serviceOptions]);
 
+  const [requestMode, setRequestMode] = useState<RequestMode>("");
   const [inquiryType, setInquiryType] = useState("");
+  const [commodity, setCommodity] = useState("");
+  const [volume, setVolume] = useState("");
   const [cargoDescription, setCargoDescription] = useState("");
   const [serviceType, setServiceType] = useState(resolvedService);
   const [shipFrom, setShipFrom] = useState("");
@@ -110,15 +113,30 @@ export default function ContactView({ initialService = "" }: { initialService?: 
     setServiceType(resolvedService);
   }, [resolvedService]);
 
-  const whatsappHref = toWhatsAppHref(footer.phone, data.sidebar.whatsapp.template);
-  const telegramHref = `https://t.me/${data.sidebar.telegram.username}`;
+  useEffect(() => {
+    if (requestMode === "buy") {
+      setServiceType("trade");
+      return;
+    }
+    if (requestMode === "delivery") {
+      setServiceType("logistics");
+    }
+  }, [requestMode]);
+
   const phoneHref = toTelHref(footer.phone);
   const emailHref = `mailto:${footer.email}`;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!cargoDescription.trim() || !shipFrom.trim() || !shipTo.trim()) {
+    const needsDeliveryFields = requestMode === "delivery";
+    const needsBuyFields = requestMode === "buy";
+
+    const deliveryValid =
+      needsDeliveryFields && cargoDescription.trim() && shipFrom.trim() && shipTo.trim();
+    const buyValid = needsBuyFields && commodity && shipTo.trim();
+
+    if (!requestMode || (!deliveryValid && !buyValid)) {
       setError(data.form.requiredError);
       return;
     }
@@ -185,198 +203,279 @@ export default function ContactView({ initialService = "" }: { initialService?: 
               ) : (
                 <form onSubmit={onSubmit} className="space-y-4" noValidate>
                   <FieldShell>
-                    <label className={labelClassName} htmlFor="inquiryType">
-                      {data.form.inquiryType.label}
-                    </label>
-                    <select
-                      id="inquiryType"
-                      value={inquiryType}
-                      onChange={(event) => setInquiryType(event.target.value)}
-                      className={`${fieldClassName} appearance-none`}
-                    >
-                      <option value="" className="bg-[#0b1220]">
-                        {data.form.inquiryType.placeholder}
-                      </option>
-                      {data.form.inquiryType.options.map((option) => (
-                        <option key={option.value} value={option.value} className="bg-[#0b1220]">
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
+                    <p className={labelClassName}>{data.form.requestMode.label}</p>
+                    <div className="grid gap-3 md:grid-cols-2">
+                      {data.form.requestMode.options.map((option) => {
+                        const selected = requestMode === option.value;
+                        return (
+                          <button
+                            key={option.value}
+                            type="button"
+                            onClick={() => {
+                              setRequestMode(option.value as RequestMode);
+                              setError("");
+                            }}
+                            className={`border px-4 py-3 text-left transition-colors ${
+                              selected
+                                ? "border-amber-300/55 bg-amber-500/15 shadow-[0_0_0_1px_rgba(245,158,11,0.22)]"
+                                : "border-white/12 bg-white/5 hover:border-white/25"
+                            }`}
+                          >
+                            <p className="text-sm font-semibold text-white">{option.label}</p>
+                            {option.description ? (
+                              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{option.description}</p>
+                            ) : null}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </FieldShell>
 
-                  <FieldShell>
-                    <label className={labelClassName} htmlFor="cargoDescription">
-                      {data.form.cargoDescription.label}
-                    </label>
-                    <input
-                      id="cargoDescription"
-                      type="text"
-                      required
-                      value={cargoDescription}
-                      onChange={(event) => setCargoDescription(event.target.value)}
-                      placeholder={data.form.cargoDescription.placeholder}
-                      className={fieldClassName}
-                    />
-                  </FieldShell>
-
-                  <FieldShell>
-                    <label className={labelClassName} htmlFor="serviceType">
-                      {data.form.serviceType.label}
-                    </label>
-                    <select
-                      id="serviceType"
-                      value={serviceType}
-                      onChange={(event) => setServiceType(event.target.value)}
-                      className={`${fieldClassName} appearance-none`}
-                    >
-                      <option value="" className="bg-[#0b1220]">
-                        {data.form.serviceType.placeholder}
-                      </option>
-                      {serviceOptions.map((option) => (
-                        <option key={option.value} value={option.value} className="bg-[#0b1220]">
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-                  </FieldShell>
-
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <FieldShell>
-                      <label className={labelClassName} htmlFor="shipFrom">
-                        {data.form.shipFrom.label}
-                      </label>
-                      <input
-                        id="shipFrom"
-                        type="text"
-                        required
-                        value={shipFrom}
-                        onChange={(event) => setShipFrom(event.target.value)}
-                        placeholder={data.form.shipFrom.placeholder}
-                        className={fieldClassName}
-                      />
-                    </FieldShell>
-                    <FieldShell>
-                      <label className={labelClassName} htmlFor="shipTo">
-                        {data.form.shipTo.label}
-                      </label>
-                      <input
-                        id="shipTo"
-                        type="text"
-                        required
-                        value={shipTo}
-                        onChange={(event) => setShipTo(event.target.value)}
-                        placeholder={data.form.shipTo.placeholder}
-                        className={fieldClassName}
-                      />
-                    </FieldShell>
-                  </div>
-
-                  <div className="grid gap-4 md:grid-cols-3">
-                    <FieldShell>
-                      <label className={labelClassName} htmlFor="name">
-                        {data.form.name.label}
-                      </label>
-                      <input
-                        id="name"
-                        type="text"
-                        value={name}
-                        onChange={(event) => setName(event.target.value)}
-                        placeholder={data.form.name.placeholder}
-                        className={fieldClassName}
-                      />
-                    </FieldShell>
-                    <FieldShell>
-                      <label className={labelClassName} htmlFor="email">
-                        {data.form.email.label}
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                        placeholder={data.form.email.placeholder}
-                        className={fieldClassName}
-                      />
-                    </FieldShell>
-                    <FieldShell>
-                      <label className={labelClassName} htmlFor="company">
-                        {data.form.company.label}
-                      </label>
-                      <input
-                        id="company"
-                        type="text"
-                        value={company}
-                        onChange={(event) => setCompany(event.target.value)}
-                        placeholder={data.form.company.placeholder}
-                        className={fieldClassName}
-                      />
-                    </FieldShell>
-                  </div>
-
-                  <div className="grid items-end gap-4 md:grid-cols-2">
-                    <FieldShell>
-                      <label className={labelClassName} htmlFor="otherChannel">
-                        {data.form.otherContact.label}
-                      </label>
-                      <select
-                        id="otherChannel"
-                        value={otherChannel}
-                        onChange={(event) => setOtherChannel(event.target.value)}
-                        className={`${fieldClassName} appearance-none`}
-                      >
-                        <option value="" className="bg-[#0b1220]">
-                          {data.form.otherContact.placeholder}
-                        </option>
-                        {data.form.otherContact.options.map((option) => (
-                          <option key={option.value} value={option.value} className="bg-[#0b1220]">
-                            {option.label}
+                  {requestMode ? (
+                    <>
+                      <FieldShell>
+                        <label className={labelClassName} htmlFor="inquiryType">
+                          {data.form.inquiryType.label}
+                        </label>
+                        <select
+                          id="inquiryType"
+                          value={inquiryType}
+                          onChange={(event) => setInquiryType(event.target.value)}
+                          className={`${fieldClassName} appearance-none`}
+                        >
+                          <option value="" className="bg-[#0b1220]">
+                            {data.form.inquiryType.placeholder}
                           </option>
-                        ))}
-                      </select>
-                    </FieldShell>
-                    <FieldShell>
-                      <label className="sr-only" htmlFor="otherContactValue">
-                        {data.form.otherContact.usernamePlaceholder}
-                      </label>
-                      <input
-                        id="otherContactValue"
-                        type="text"
-                        value={otherContactValue}
-                        onChange={(event) => setOtherContactValue(event.target.value)}
-                        placeholder={data.form.otherContact.usernamePlaceholder}
-                        className={fieldClassName}
-                      />
-                    </FieldShell>
-                  </div>
+                          {data.form.inquiryType.options.map((option) => (
+                            <option key={option.value} value={option.value} className="bg-[#0b1220]">
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
+                      </FieldShell>
 
-                  <FieldShell>
-                    <label className={labelClassName} htmlFor="message">
-                      {data.form.message.label}
-                    </label>
-                    <textarea
-                      id="message"
-                      rows={4}
-                      value={message}
-                      onChange={(event) => setMessage(event.target.value)}
-                      placeholder={data.form.message.placeholder}
-                      className={`${fieldClassName} resize-y min-h-[120px]`}
-                    />
-                  </FieldShell>
+                      {requestMode === "buy" ? (
+                        <div className="grid gap-4 md:grid-cols-2">
+                          <FieldShell>
+                            <label className={labelClassName} htmlFor="commodity">
+                              {data.form.commodity.label}
+                            </label>
+                            <select
+                              id="commodity"
+                              required
+                              value={commodity}
+                              onChange={(event) => setCommodity(event.target.value)}
+                              className={`${fieldClassName} appearance-none`}
+                            >
+                              <option value="" className="bg-[#0b1220]">
+                                {data.form.commodity.placeholder}
+                              </option>
+                              {data.form.commodity.options.map((option) => (
+                                <option key={option.value} value={option.value} className="bg-[#0b1220]">
+                                  {option.label}
+                                </option>
+                              ))}
+                            </select>
+                          </FieldShell>
+                          <FieldShell>
+                            <label className={labelClassName} htmlFor="volume">
+                              {data.form.volume.label}
+                            </label>
+                            <input
+                              id="volume"
+                              type="text"
+                              value={volume}
+                              onChange={(event) => setVolume(event.target.value)}
+                              placeholder={data.form.volume.placeholder}
+                              className={fieldClassName}
+                            />
+                          </FieldShell>
+                        </div>
+                      ) : (
+                        <FieldShell>
+                          <label className={labelClassName} htmlFor="cargoDescription">
+                            {data.form.cargoDescription.label}
+                          </label>
+                          <input
+                            id="cargoDescription"
+                            type="text"
+                            required
+                            value={cargoDescription}
+                            onChange={(event) => setCargoDescription(event.target.value)}
+                            placeholder={data.form.cargoDescription.placeholder}
+                            className={fieldClassName}
+                          />
+                        </FieldShell>
+                      )}
 
-                  {error ? <p className="text-sm text-amber-200">{error}</p> : null}
+                      <FieldShell>
+                        <label className={labelClassName} htmlFor="serviceType">
+                          {data.form.serviceType.label}
+                        </label>
+                        <select
+                          id="serviceType"
+                          value={serviceType}
+                          onChange={(event) => setServiceType(event.target.value)}
+                          className={`${fieldClassName} appearance-none`}
+                        >
+                          <option value="" className="bg-[#0b1220]">
+                            {data.form.serviceType.placeholder}
+                          </option>
+                          {serviceOptions.map((option) => (
+                            <option key={option.value} value={option.value} className="bg-[#0b1220]">
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
+                      </FieldShell>
 
-                  <motion.button
-                    type="submit"
-                    disabled={submitting}
-                    className="inline-flex w-full items-center justify-center gap-2 border border-amber-300/65 bg-amber-500/30 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-amber-50 shadow-[0_0_32px_rgba(245,158,11,0.35)] disabled:cursor-not-allowed disabled:opacity-70 md:w-auto"
-                    whileHover={submitting ? undefined : { y: -2, scale: 1.01 }}
-                    whileTap={submitting ? undefined : { scale: 0.98 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                  >
-                    {submitting ? data.form.submitting : data.form.submit}
-                    <SendHorizonal className="h-4 w-4" />
-                  </motion.button>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        {requestMode === "delivery" ? (
+                          <FieldShell>
+                            <label className={labelClassName} htmlFor="shipFrom">
+                              {data.form.shipFrom.label}
+                            </label>
+                            <input
+                              id="shipFrom"
+                              type="text"
+                              required
+                              value={shipFrom}
+                              onChange={(event) => setShipFrom(event.target.value)}
+                              placeholder={data.form.shipFrom.placeholder}
+                              className={fieldClassName}
+                            />
+                          </FieldShell>
+                        ) : (
+                          <FieldShell>
+                            <p className={labelClassName}>{data.form.shipFrom.label.replace("*", "")}</p>
+                            <div className="border border-dashed border-amber-300/30 bg-amber-500/10 px-3.5 py-2.5 text-sm leading-relaxed text-amber-100">
+                              {data.form.shipFromHandled}
+                            </div>
+                          </FieldShell>
+                        )}
+                        <FieldShell>
+                          <label className={labelClassName} htmlFor="shipTo">
+                            {data.form.shipTo.label}
+                          </label>
+                          <input
+                            id="shipTo"
+                            type="text"
+                            required
+                            value={shipTo}
+                            onChange={(event) => setShipTo(event.target.value)}
+                            placeholder={data.form.shipTo.placeholder}
+                            className={fieldClassName}
+                          />
+                        </FieldShell>
+                      </div>
+
+                      <div className="grid gap-4 md:grid-cols-3">
+                        <FieldShell>
+                          <label className={labelClassName} htmlFor="name">
+                            {data.form.name.label}
+                          </label>
+                          <input
+                            id="name"
+                            type="text"
+                            value={name}
+                            onChange={(event) => setName(event.target.value)}
+                            placeholder={data.form.name.placeholder}
+                            className={fieldClassName}
+                          />
+                        </FieldShell>
+                        <FieldShell>
+                          <label className={labelClassName} htmlFor="email">
+                            {data.form.email.label}
+                          </label>
+                          <input
+                            id="email"
+                            type="email"
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
+                            placeholder={data.form.email.placeholder}
+                            className={fieldClassName}
+                          />
+                        </FieldShell>
+                        <FieldShell>
+                          <label className={labelClassName} htmlFor="company">
+                            {data.form.company.label}
+                          </label>
+                          <input
+                            id="company"
+                            type="text"
+                            value={company}
+                            onChange={(event) => setCompany(event.target.value)}
+                            placeholder={data.form.company.placeholder}
+                            className={fieldClassName}
+                          />
+                        </FieldShell>
+                      </div>
+
+                      <div className="grid items-end gap-4 md:grid-cols-2">
+                        <FieldShell>
+                          <label className={labelClassName} htmlFor="otherChannel">
+                            {data.form.otherContact.label}
+                          </label>
+                          <select
+                            id="otherChannel"
+                            value={otherChannel}
+                            onChange={(event) => setOtherChannel(event.target.value)}
+                            className={`${fieldClassName} appearance-none`}
+                          >
+                            <option value="" className="bg-[#0b1220]">
+                              {data.form.otherContact.placeholder}
+                            </option>
+                            {data.form.otherContact.options.map((option) => (
+                              <option key={option.value} value={option.value} className="bg-[#0b1220]">
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                        </FieldShell>
+                        <FieldShell>
+                          <label className="sr-only" htmlFor="otherContactValue">
+                            {data.form.otherContact.usernamePlaceholder}
+                          </label>
+                          <input
+                            id="otherContactValue"
+                            type="text"
+                            value={otherContactValue}
+                            onChange={(event) => setOtherContactValue(event.target.value)}
+                            placeholder={data.form.otherContact.usernamePlaceholder}
+                            className={fieldClassName}
+                          />
+                        </FieldShell>
+                      </div>
+
+                      <FieldShell>
+                        <label className={labelClassName} htmlFor="message">
+                          {data.form.message.label}
+                        </label>
+                        <textarea
+                          id="message"
+                          rows={4}
+                          value={message}
+                          onChange={(event) => setMessage(event.target.value)}
+                          placeholder={data.form.message.placeholder}
+                          className={`${fieldClassName} resize-y min-h-[120px]`}
+                        />
+                      </FieldShell>
+
+                      {error ? <p className="text-sm text-amber-200">{error}</p> : null}
+
+                      <motion.button
+                        type="submit"
+                        disabled={submitting}
+                        className="inline-flex w-full items-center justify-center gap-2 border border-amber-300/65 bg-amber-500/30 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-amber-50 shadow-[0_0_32px_rgba(245,158,11,0.35)] disabled:cursor-not-allowed disabled:opacity-70 md:w-auto"
+                        whileHover={submitting ? undefined : { y: -2, scale: 1.01 }}
+                        whileTap={submitting ? undefined : { scale: 0.98 }}
+                        transition={{ type: "spring", stiffness: 320, damping: 18 }}
+                      >
+                        {submitting ? data.form.submitting : data.form.submit}
+                        <SendHorizonal className="h-4 w-4" />
+                      </motion.button>
+                    </>
+                  ) : null}
                 </form>
               )}
             </GlassCard>
@@ -394,7 +493,7 @@ export default function ContactView({ initialService = "" }: { initialService?: 
 
               <div className="mt-6 space-y-3">
                 <motion.a
-                  href={whatsappHref}
+                  href={data.sidebar.whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block border border-emerald-400/25 bg-emerald-500/10 p-4 backdrop-blur-md transition-colors hover:border-emerald-300/45"
@@ -417,7 +516,7 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                 </motion.a>
 
                 <motion.a
-                  href={telegramHref}
+                  href={data.sidebar.telegram.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block border border-sky-400/25 bg-sky-500/10 p-4 backdrop-blur-md transition-colors hover:border-sky-300/45"

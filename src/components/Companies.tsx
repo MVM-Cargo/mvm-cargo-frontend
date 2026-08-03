@@ -90,7 +90,7 @@ export default function Companies() {
               <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/22 to-[#05070d]/70 transition-[background] duration-500 group-hover:from-black/5 group-hover:via-black/16 group-hover:to-[#05070d]/60" />
 
               <div className="relative z-10 flex h-full flex-col">
-                <h3 className="text-3xl font-bold uppercase text-white">{company.title}</h3>
+                <h3 className="text-2xl font-semibold uppercase text-white">{company.title}</h3>
                 <p className="text-sm font-semibold uppercase tracking-[0.12em] text-amber-300">{company.subtitle}</p>
 
                 <ul className="mt-4 space-y-1.5 text-sm text-slate-100">
@@ -174,7 +174,7 @@ export default function Companies() {
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-300">
                           {selected.subtitle}
                         </p>
-                        <h3 id={titleId} className="mt-1 text-3xl font-bold uppercase text-white md:text-4xl">
+                        <h3 id={titleId} className="mt-1 text-2xl font-bold uppercase text-white md:text-3xl">
                           {selected.title}
                         </h3>
                       </div>
