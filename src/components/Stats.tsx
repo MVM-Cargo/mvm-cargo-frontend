@@ -49,6 +49,8 @@ function formatCount(value: number, spaced: boolean) {
   return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
+const statValueClassName = "mt-1.5 text-2xl font-semibold uppercase leading-none text-white";
+
 function AnimatedStatValue({ value }: { value: string }) {
   const parsed = parseStatValue(value);
   const target = parsed.kind === "numeric" ? parsed.target : 0;
@@ -72,14 +74,14 @@ function AnimatedStatValue({ value }: { value: string }) {
 
   if (parsed.kind === "static") {
     return (
-      <p ref={ref} className="mt-1.5 text-2xl font-semibold uppercase leading-none text-white">
+      <p ref={ref} className={statValueClassName}>
         {value}
       </p>
     );
   }
 
   return (
-    <motion.p ref={ref} className="mt-1.5 text-1xl font-semibold uppercase leading-none text-white">
+    <motion.p ref={ref} className={statValueClassName}>
       {display}
     </motion.p>
   );
