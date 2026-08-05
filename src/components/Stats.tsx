@@ -79,7 +79,7 @@ function AnimatedStatValue({ value }: { value: string }) {
   }
 
   return (
-    <motion.p ref={ref} className="mt-1.5 text-2xl font-semibold uppercase leading-none text-white">
+    <motion.p ref={ref} className="mt-1.5 text-1xl font-semibold uppercase leading-none text-white">
       {display}
     </motion.p>
   );
