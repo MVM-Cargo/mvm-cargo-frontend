@@ -49,7 +49,7 @@ function formatCount(value: number, spaced: boolean) {
   return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-const statValueClassName = "mt-1.5 text-2xl font-semibold uppercase leading-none text-white";
+const statValueClassName = "mt-1.5 text-1xl font-semibold uppercase leading-none text-white";
 
 function AnimatedStatValue({ value }: { value: string }) {
   const parsed = parseStatValue(value);
