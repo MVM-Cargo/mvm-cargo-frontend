@@ -72,14 +72,14 @@ function AnimatedStatValue({ value }: { value: string }) {
 
   if (parsed.kind === "static") {
     return (
-      <p ref={ref} className="mt-1.5 text-[30px] font-bold leading-none text-white">
+      <p ref={ref} className="mt-1.5 text-2xl font-semibold uppercase leading-none text-white">
         {value}
       </p>
     );
   }
 
   return (
-    <motion.p ref={ref} className="mt-1.5 text-[30px] font-bold leading-none text-white">
+    <motion.p ref={ref} className="mt-1.5 text-2xl font-semibold uppercase leading-none text-white">
       {display}
     </motion.p>
   );

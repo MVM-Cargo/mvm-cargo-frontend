@@ -181,14 +181,14 @@
           "label": "How can we help?*",
           "options": [
             {
-              "value": "delivery",
-              "label": "I already have grain — need delivery",
-              "description": "You know the pickup origin. We arrange transport to your destination."
-            },
-            {
               "value": "buy",
               "label": "I want to buy grain — source & deliver",
               "description": "You know the destination and commodity. MVM handles sourcing and logistics."
+            },
+            {
+              "value": "delivery",
+              "label": "I already have grain — need delivery",
+              "description": "You know the pickup origin. We arrange transport to your destination."
             }
           ]
         },
