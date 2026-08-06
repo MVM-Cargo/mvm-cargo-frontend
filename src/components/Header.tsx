@@ -18,7 +18,7 @@ type HeaderData = {
 
 function withLocalePath(pathname: string, locale: string) {
   const segments = pathname.split("/");
-  if (segments[1] === "en" || segments[1] === "uk") {
+  if (segments[1] === "en" || segments[1] === "ua") {
     segments[1] = locale;
   } else {
     segments.splice(1, 0, locale);
@@ -35,7 +35,7 @@ export default function Header() {
   // TODO: HARDCODED_DATA - Find and replace real links/texts/images in src/messages/en.json
   const data = t.raw("HardcodedData.header") as HeaderData;
 
-  const targetLocale = locale === "en" ? "uk" : "en";
+  const targetLocale = locale === "en" ? "ua" : "en";
   const localeHref = withLocalePath(pathname, targetLocale);
   const onHome = pathname === `/${locale}` || pathname === `/${locale}/`;
 

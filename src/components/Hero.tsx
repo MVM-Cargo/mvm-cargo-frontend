@@ -53,7 +53,7 @@ export default function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative overflow-hidden border border-white/15"
+        className="relative min-h-[clamp(420px,66vw,720px)] overflow-hidden border border-white/15 bg-[#05070d]"
       >
         <Image
           src={data.backgroundImageUrl}
@@ -61,7 +61,7 @@ export default function Hero() {
           fill
           preload
           sizes="100vw"
-          className="object-cover"
+          className="object-contain object-center"
         />
         <div
           className="absolute inset-0"

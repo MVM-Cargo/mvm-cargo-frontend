@@ -32,7 +32,7 @@
         }
       ],
       "languageSwitcher": {
-        "label": "UK"
+        "label": "UA"
       },
       "getInTouch": {
         "label": "Зв'язатися",
@@ -88,7 +88,7 @@
       "items": [
         {
           "title": "MVM Trade",
-          "subtitle": "Торгівля зерном",
+          "subtitle": "Трейдинг зернових культур та олійних",
           "serviceKey": "trade",
           "backgroundImageUrl": "/images/trade.png",
           "bullets": [
@@ -336,6 +336,16 @@
       "sectionTitle": "Наші послуги",
       "items": [
         {
+          "icon": "wheat",
+          "title": "Трейдинг зернових культур та олійних",
+          "preview": {
+            "title": "Зернові потоки",
+            "description": "Торгівля від походження до призначення з надійним збутом і контролем якості в ланцюгу постачання.",
+            "imageUrl": "/images/trade.png",
+            "mapImageUrl": "/images/network.png"
+          }
+        },
+        {
           "icon": "train",
           "title": "Залізничні перевезення",
           "preview": {
@@ -346,12 +356,12 @@
           }
         },
         {
-          "icon": "wheat",
-          "title": "Торгівля зерном",
+          "icon": "truck",
+          "title": "Автоперевезення",
           "preview": {
-            "title": "Зернові потоки",
-            "description": "Торгівля від походження до призначення з надійним збутом і контролем якості в ланцюгу постачання.",
-            "imageUrl": "/images/trade.png",
+            "title": "Європейська автомережа",
+            "description": "Гнучкі автомобільні потужності для першої та останньої милі на європейських ринках.",
+            "imageUrl": "/images/cargo.png",
             "mapImageUrl": "/images/network.png"
           }
         },
@@ -362,16 +372,6 @@
             "title": "Морські маршрути",
             "description": "З Одеси та термінальних портів до ключових портів призначення по всьому світу.",
             "imageUrl": "/images/sea_routes.png",
-            "mapImageUrl": "/images/network.png"
-          }
-        },
-        {
-          "icon": "truck",
-          "title": "Автоперевезення",
-          "preview": {
-            "title": "Європейська автомережа",
-            "description": "Гнучкі автомобільні потужності для першої та останньої милі на європейських ринках.",
-            "imageUrl": "/images/cargo.png",
             "mapImageUrl": "/images/network.png"
           }
         },
