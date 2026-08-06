@@ -88,7 +88,7 @@
       "items": [
         {
           "title": "MVM Trade",
-          "subtitle": "Grain Trading",
+          "subtitle": "Grain trading",
           "serviceKey": "trade",
           "backgroundImageUrl": "/images/trade.png",
           "bullets": [
@@ -116,7 +116,7 @@
         },
         {
           "title": "MVM Logistics",
-          "subtitle": "Rail Freight Solutions",
+          "subtitle": "Rail freight solutions",
           "serviceKey": "logistics",
           "backgroundImageUrl": "/images/logistic.png",
           "bullets": [
@@ -144,7 +144,7 @@
         },
         {
           "title": "MVM Cargo",
-          "subtitle": "European Logistics",
+          "subtitle": "European logistics",
           "serviceKey": "cargo",
           "backgroundImageUrl": "/images/cargo.png",
           "bullets": [
@@ -336,16 +336,6 @@
       "sectionTitle": "Our Services",
       "items": [
         {
-          "icon": "train",
-          "title": "Rail Transport",
-          "preview": {
-            "title": "Rail Corridors",
-            "description": "Coordinated wagon fleets and terminal links moving bulk cargo across key Eurasian corridors.",
-            "imageUrl": "/images/logistic.png",
-            "mapImageUrl": "/images/network.png"
-          }
-        },
-        {
           "icon": "wheat",
           "title": "Grain Trading",
           "preview": {
@@ -356,12 +346,12 @@
           }
         },
         {
-          "icon": "ship",
-          "title": "Sea Freight",
+          "icon": "train",
+          "title": "Rail Transport",
           "preview": {
-            "title": "Sea Routes",
-            "description": "From Odessa and terminal ports to major destination ports worldwide.",
-            "imageUrl": "/images/sea_routes.png",
+            "title": "Rail Corridors",
+            "description": "Coordinated wagon fleets and terminal links moving bulk cargo across key Eurasian corridors.",
+            "imageUrl": "/images/logistic.png",
             "mapImageUrl": "/images/network.png"
           }
         },
@@ -372,6 +362,16 @@
             "title": "European Road Network",
             "description": "Flexible trucking capacity for first- and last-mile connections across European markets.",
             "imageUrl": "/images/cargo.png",
+            "mapImageUrl": "/images/network.png"
+          }
+        },
+        {
+          "icon": "ship",
+          "title": "Sea Freight",
+          "preview": {
+            "title": "Sea Routes",
+            "description": "From Odessa and terminal ports to major destination ports worldwide.",
+            "imageUrl": "/images/sea_routes.png",
             "mapImageUrl": "/images/network.png"
           }
         },

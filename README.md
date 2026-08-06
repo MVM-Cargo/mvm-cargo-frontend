@@ -40,7 +40,7 @@ npm run dev
 
 - http://localhost:3000
 - http://localhost:3000/en
-- http://localhost:3000/uk
+- http://localhost:3000/ua
 
 ## Available Scripts
 
@@ -77,14 +77,14 @@ npm run lint
 │   ├── i18n.ts
 │   ├── messages
 │   │   ├── en.json
-│   │   └── uk.json
+│   │   └── ua.json
 │   └── proxy.ts
 └── public
 ```
 
 ## Internationalization
 
-- Supported locales: `en`, `uk`
+- Supported locales: `en`, `ua`
 - Default locale: `en`
 - Routing and locale detection are configured in `src/proxy.ts`
 - Message loading and locale validation are configured in `src/i18n.ts`
@@ -94,7 +94,7 @@ npm run lint
 All user-facing content is managed under `HardcodedData` in:
 
 - `src/messages/en.json`
-- `src/messages/uk.json`
+- `src/messages/ua.json`
 
 This includes:
 

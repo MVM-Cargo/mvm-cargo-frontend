@@ -53,7 +53,7 @@ export default function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative overflow-hidden border border-white/15"
+        className="relative min-h-[clamp(420px,66vw,720px)] overflow-hidden border border-white/15 bg-[#05070d]"
       >
         <Image
           src={data.backgroundImageUrl}
@@ -61,7 +61,7 @@ export default function Hero() {
           fill
           preload
           sizes="100vw"
-          className="object-cover"
+          className="origin-center scale-x-[1.18] object-cover object-bottom"
         />
         <div
           className="absolute inset-0"
@@ -71,19 +71,22 @@ export default function Hero() {
           }}
         />
 
-        <div className="relative z-10 px-6 pb-3 pt-24 md:-ml-[15px] md:px-12 md:pb-4 md:pt-24">
-          <motion.h1
-            variants={item}
-            className="max-w-2xl font-[family-name:var(--font-space-grotesk)] text-2xl font-bold uppercase leading-[1.03] text-white md:text-[40px]"
-          >
-            {data.headline}
-          </motion.h1>
+        <div className="absolute inset-0 z-10 flex flex-col justify-between px-6 pb-4 pt-24 md:-ml-[15px] md:px-12 md:pb-5 md:pt-24">
+          <div>
+            <motion.h1
+              variants={item}
+              className="max-w-2xl font-[family-name:var(--font-space-grotesk)] text-2xl font-bold uppercase leading-[1.03] text-white md:text-[40px]"
+            >
+              {data.headline}
+            </motion.h1>
 
-          <motion.p variants={item} className="mt-4 max-w-xl text-base leading-tight text-amber-300 md:text-[27px]">
-            {data.subheadline}
-          </motion.p>
+            <motion.p variants={item} className="mt-4 max-w-xl text-base leading-tight text-amber-300 md:text-[27px]">
+              {data.subheadline}
+            </motion.p>
+          </div>
 
-          <motion.div variants={item} className="mt-2 flex flex-wrap items-center gap-3">
+          <div>
+            <motion.div variants={item} className="flex flex-wrap items-center gap-3">
             {data.buttons.map((button) => {
               const isPrimary = button.variant === "primary";
               const href = withLocaleHref(button.href, locale);
@@ -110,30 +113,31 @@ export default function Hero() {
                 </motion.a>
               );
             })}
-          </motion.div>
+            </motion.div>
 
-          <motion.div
-            variants={container}
-            className="mt-5 grid w-full max-w-[680px] grid-cols-4 gap-0"
-            initial="hidden"
-            animate="show"
-          >
-            {data.features.map((feature) => {
-              const Icon = featureIcons[feature.icon as keyof typeof featureIcons] ?? Globe2;
+            <motion.div
+              variants={container}
+              className="mt-5 grid w-full max-w-[680px] grid-cols-2 gap-x-0 gap-y-3 sm:grid-cols-4 sm:gap-y-0"
+              initial="hidden"
+              animate="show"
+            >
+              {data.features.map((feature) => {
+                const Icon = featureIcons[feature.icon as keyof typeof featureIcons] ?? Globe2;
 
-              return (
-                <motion.div
-                  key={feature.title}
-                  variants={item}
-                  className="border-r border-white/18 px-1.5 py-0.5 last:border-r-0"
-                >
-                  <Icon className="h-3 w-3 text-amber-300" />
-                  <h3 className="mt-1 text-[9px] font-semibold uppercase tracking-[0.07em] text-white">{feature.title}</h3>
-                  <p className="mt-0.5 text-[9px] leading-tight text-slate-200">{feature.description}</p>
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                return (
+                  <motion.div
+                    key={feature.title}
+                    variants={item}
+                    className="border-white/18 px-1.5 py-0.5 sm:border-r sm:last:border-r-0"
+                  >
+                    <Icon className="h-3 w-3 text-amber-300" />
+                    <h3 className="mt-1 text-[9px] font-semibold uppercase tracking-[0.07em] text-white">{feature.title}</h3>
+                    <p className="mt-0.5 text-[9px] leading-tight text-slate-200">{feature.description}</p>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
         </div>
       </motion.div>
     </section>

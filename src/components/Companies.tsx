@@ -1,10 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useAnimation } from "framer-motion";
 import { ArrowRight, CheckCircle2, Sparkles, X } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import GlassCard from "@/src/components/ui/GlassCard";
@@ -33,17 +33,153 @@ type CompaniesData = {
   items: CompanyItem[];
 };
 
+const MODAL_OPEN_DELAY_MS = 320;
+const EASE_SMOOTH = [0.22, 1, 0.36, 1] as const;
+
+type LearnMoreButtonProps = {
+  label: string;
+  serviceKey: string;
+  disabled: boolean;
+  isOpening: boolean;
+  onPress: () => void;
+};
+
+function LearnMoreButton({ label, serviceKey, disabled, isOpening, onPress }: LearnMoreButtonProps) {
+  const [tapId, setTapId] = useState(0);
+  const controls = useAnimation();
+
+  const handleClick = () => {
+    if (disabled) return;
+
+    setTapId((current) => current + 1);
+    onPress();
+
+    void (async () => {
+      await controls.start({
+        scale: 0.93,
+        y: 2,
+        boxShadow: "inset 0 2px 10px rgba(0, 0, 0, 0.28)",
+        transition: { duration: 0.08, ease: "easeOut" },
+      });
+      await controls.start({
+        scale: 1.03,
+        y: -1,
+        boxShadow: "0 0 22px rgba(245, 158, 11, 0.38), inset 0 0 0 1px rgba(252, 211, 77, 0.45)",
+        transition: { duration: 0.14, ease: EASE_SMOOTH },
+      });
+      await controls.start({
+        scale: 1,
+        y: 0,
+        boxShadow: "0 0 0 rgba(245, 158, 11, 0)",
+        transition: { type: "spring", stiffness: 520, damping: 24, mass: 0.75 },
+      });
+    })();
+  };
+
+  return (
+    <motion.button
+      type="button"
+      disabled={disabled}
+      onClick={handleClick}
+      animate={controls}
+      initial={{ scale: 1, y: 0, boxShadow: "0 0 0 rgba(245, 158, 11, 0)" }}
+      whileHover={
+        disabled
+          ? undefined
+          : {
+              x: 3,
+              borderColor: "rgba(252, 211, 77, 0.75)",
+              backgroundColor: "rgba(245, 158, 11, 0.32)",
+            }
+      }
+      transition={{ type: "spring", stiffness: 380, damping: 22 }}
+      className="relative mt-6 inline-flex w-fit items-center gap-2 overflow-hidden rounded-none border border-amber-300/45 bg-amber-500/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-amber-100 will-change-transform disabled:pointer-events-none"
+    >
+      <AnimatePresence>
+        {tapId > 0 ? (
+          <>
+            <motion.span
+              key={`ripple-${serviceKey}-${tapId}`}
+              aria-hidden
+              className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-100/45"
+              initial={{ scale: 0, opacity: 0.75 }}
+              animate={{ scale: 14, opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.52, ease: EASE_SMOOTH }}
+            />
+            <motion.span
+              key={`shine-${serviceKey}-${tapId}`}
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-1/2 skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+              initial={{ x: "-180%" }}
+              animate={{ x: "320%" }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.46, ease: EASE_SMOOTH, delay: 0.04 }}
+            />
+            <motion.span
+              key={`ring-${serviceKey}-${tapId}`}
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-[1] border border-amber-200/70"
+              initial={{ opacity: 0.85, scale: 1 }}
+              animate={{ opacity: 0, scale: 1.18 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.42, ease: "easeOut" }}
+            />
+          </>
+        ) : null}
+      </AnimatePresence>
+
+      <motion.span
+        className="relative z-10"
+        animate={isOpening ? { opacity: [1, 0.72, 1], letterSpacing: "0.1em" } : { opacity: 1, letterSpacing: "0.08em" }}
+        transition={{ duration: 0.32, ease: "easeInOut" }}
+      >
+        {label}
+      </motion.span>
+
+      <motion.span
+        className="relative z-10 inline-flex overflow-hidden"
+        animate={isOpening ? { x: [0, 6, 3, 9] } : { x: 0 }}
+        transition={{ duration: MODAL_OPEN_DELAY_MS / 1000, times: [0, 0.32, 0.62, 1], ease: EASE_SMOOTH }}
+      >
+        <ArrowRight className="h-4 w-4" />
+        {isOpening ? (
+          <motion.span
+            aria-hidden
+            className="absolute inset-0 text-amber-200/80"
+            initial={{ opacity: 0.8, x: -10 }}
+            animate={{ opacity: 0, x: 14 }}
+            transition={{ duration: 0.34, ease: "easeOut", repeat: 1, repeatDelay: 0.04 }}
+          >
+            <ArrowRight className="h-4 w-4" />
+          </motion.span>
+        ) : null}
+      </motion.span>
+    </motion.button>
+  );
+}
+
 export default function Companies() {
   const t = useTranslations();
   const titleId = useId();
   const [selected, setSelected] = useState<CompanyItem | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [openingKey, setOpeningKey] = useState<string | null>(null);
+  const openTimerRef = useRef<number | null>(null);
 
   // TODO: HARDCODED_DATA - Find and replace real links/texts/images in src/messages/en.json
   const data = t.raw("HardcodedData.companies") as CompaniesData;
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (openTimerRef.current !== null) {
+        window.clearTimeout(openTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -62,6 +198,18 @@ export default function Companies() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [selected]);
+
+  const openCompany = (company: CompanyItem) => {
+    if (openingKey || selected) return;
+
+    setOpeningKey(company.serviceKey);
+
+    openTimerRef.current = window.setTimeout(() => {
+      setSelected(company);
+      setOpeningKey(null);
+      openTimerRef.current = null;
+    }, MODAL_OPEN_DELAY_MS);
+  };
 
   return (
     <section id="companies" className="section-shell mt-0">
@@ -91,7 +239,7 @@ export default function Companies() {
 
               <div className="relative z-10 flex h-full flex-col">
                 <h3 className="text-2xl font-semibold uppercase text-white">{company.title}</h3>
-                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-amber-300">{company.subtitle}</p>
+                <p className="text-sm font-semibold tracking-[0.04em] text-amber-300">{company.subtitle}</p>
 
                 <ul className="mt-4 space-y-1.5 text-sm text-slate-100">
                   {company.bullets.map((bullet) => (
@@ -102,17 +250,13 @@ export default function Companies() {
                   ))}
                 </ul>
 
-                <motion.button
-                  type="button"
-                  onClick={() => setSelected(company)}
-                  className="mt-6 inline-flex w-fit items-center gap-2 rounded-none border border-amber-300/45 bg-amber-500/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-amber-100"
-                  whileHover={{ x: 3 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ type: "spring", stiffness: 310, damping: 18 }}
-                >
-                  {company.button.label}
-                  <ArrowRight className="h-4 w-4" />
-                </motion.button>
+                <LearnMoreButton
+                  label={company.button.label}
+                  serviceKey={company.serviceKey}
+                  disabled={Boolean(openingKey)}
+                  isOpening={openingKey === company.serviceKey}
+                  onPress={() => openCompany(company)}
+                />
               </div>
             </GlassCard>
           </motion.div>
@@ -129,7 +273,7 @@ export default function Companies() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <motion.button
                     type="button"
@@ -138,6 +282,7 @@ export default function Companies() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: "easeOut" }}
                     onClick={() => setSelected(null)}
                   />
 
@@ -146,10 +291,10 @@ export default function Companies() {
                     aria-modal="true"
                     aria-labelledby={titleId}
                     className="relative z-10 w-full max-w-3xl overflow-hidden border border-white/15 bg-[#07111f]/88 shadow-[0_0_0_1px_rgba(245,158,11,0.18),0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl"
-                    initial={{ opacity: 0, y: 28, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 18, scale: 0.97 }}
-                    transition={{ type: "spring", stiffness: 280, damping: 26, mass: 0.85 }}
+                    initial={{ opacity: 0, y: 36, scale: 0.92, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: 22, scale: 0.96, filter: "blur(4px)" }}
+                    transition={{ type: "spring", stiffness: 240, damping: 28, mass: 0.9, delay: 0.06 }}
                   >
                     <div className="relative h-40 overflow-hidden md:h-48">
                       <Image
@@ -171,7 +316,7 @@ export default function Companies() {
                         <X className="h-4 w-4" />
                       </motion.button>
                       <div className="absolute inset-x-0 bottom-0 px-5 pb-4 md:px-7">
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-300">
+                        <p className="text-xs font-semibold tracking-[0.06em] text-amber-300">
                           {selected.subtitle}
                         </p>
                         <h3 id={titleId} className="mt-1 text-2xl font-bold uppercase text-white md:text-3xl">
@@ -180,7 +325,12 @@ export default function Companies() {
                       </div>
                     </div>
 
-                    <div className="space-y-6 px-5 py-5 md:px-7 md:py-6">
+                    <motion.div
+                      className="space-y-6 px-5 py-5 md:px-7 md:py-6"
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.14, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    >
                       <p className="max-w-2xl text-sm leading-relaxed text-slate-200 md:text-[15px]">
                         {selected.details.description}
                       </p>
@@ -216,7 +366,7 @@ export default function Companies() {
                           </ul>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   </motion.div>
                 </motion.div>
               ) : null}
