@@ -282,10 +282,10 @@
           "template": "Hi MVM, I would like to request a freight quote."
         },
         "telegram": {
-          "label": "Telegram Channel",
-          "description": "Open the MVM group — operators will handle active cargo and trade inquiries.",
+          "label": "Telegram",
+          "description": "Message the MVM desk on Telegram — @resofacc.",
           "cta": "Open Telegram",
-          "href": "https://t.me/mvmgroup"
+          "href": "https://t.me/resofacc"
         },
         "phone": {
           "label": "International Telephone",
@@ -439,7 +439,22 @@
       "tagline": "Moving Value Across Markets",
       "phone": "+34 600 000 000",
       "email": "office@mvmcargo.com",
-      "location": "Valencia, Spain",
+      "locations": [
+        {
+          "id": "valencia",
+          "label": "Valencia, Spain",
+          "company": "MVM CARGO SOCIEDAD LIMITADA",
+          "address": "El domicilio social se fija en Paseo ROSSERS, Número 14,\nEscalera I, Piso 3, Puerta 1, Torrent, C.P. 46900, Valencia, España",
+          "emails": ["office@mvmcargo.com"]
+        },
+        {
+          "id": "kyiv",
+          "label": "Kyiv, Ukraine",
+          "company": "MVM CARGO LLC",
+          "address": "UKRAINE, 01042, Kyiv, st. McCain John, building 39, office 15",
+          "emails": ["office@mvmcargo.com"]
+        }
+      ],
       "contactButton": {
         "label": "Contact Us",
         "href": "/contact"

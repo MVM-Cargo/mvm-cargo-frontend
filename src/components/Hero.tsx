@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import { GLASSMORPHISM_CLASS } from "@/src/components/ui/GlassCard";
-import { handleAnchorClick, withLocaleHref } from "@/src/lib/smoothScroll";
+import { externalLinkProps, handleAnchorClick, withLocaleHref } from "@/src/lib/smoothScroll";
 
 type HeroData = {
   backgroundImageUrl: string;
@@ -94,6 +94,7 @@ export default function Hero() {
                 <motion.a
                   key={button.label}
                   href={href}
+                  {...externalLinkProps(button.href)}
                   onClick={href.startsWith("#") ? handleAnchorClick : undefined}
                   className={`group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${
                     isPrimary

@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Globe } from "lucide-react";
 
 import GlassCard, { GLASSMORPHISM_CLASS } from "@/src/components/ui/GlassCard";
-import { handleAnchorClick, withLocaleHref } from "@/src/lib/smoothScroll";
+import { handleAnchorClick, externalLinkProps, withLocaleHref } from "@/src/lib/smoothScroll";
 
 type HeaderData = {
   logo: { primary: string; secondary: string };
@@ -84,6 +84,7 @@ export default function Header() {
 
             <motion.a
               href={withLocaleHref(data.getInTouch.href, locale)}
+              {...externalLinkProps(data.getInTouch.href)}
               className="group inline-flex items-center gap-2 rounded-md border border-amber-300/55 bg-amber-500/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-100"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
