@@ -59,3 +59,12 @@ export function withLocaleHref(href: string, locale: string) {
   if (href.startsWith("/")) return `/${locale}${href}`;
   return `/${locale}/${href}`;
 }
+
+/** Open external URLs in a new tab safely. */
+export function externalLinkProps(href: string) {
+  if (!href.startsWith("http://") && !href.startsWith("https://")) {
+    return {};
+  }
+
+  return { target: "_blank" as const, rel: "noopener noreferrer" };
+}

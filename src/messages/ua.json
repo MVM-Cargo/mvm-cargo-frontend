@@ -282,10 +282,10 @@
           "template": "Вітаю, MVM! Хочу запросити фрахтову пропозицію."
         },
         "telegram": {
-          "label": "Telegram-канал",
-          "description": "Відкрийте групу MVM — оператори опрацюють вантажні та торгові запити.",
+          "label": "Telegram",
+          "description": "Напишіть нам у Telegram — @resofacc.",
           "cta": "Відкрити Telegram",
-          "href": "https://t.me/mvmgroup"
+          "href": "https://t.me/resofacc"
         },
         "phone": {
           "label": "Міжнародний телефон",
@@ -439,7 +439,22 @@
       "tagline": "Рухаємо цінність між ринками",
       "phone": "+34 600 000 000",
       "email": "office@mvmcargo.com",
-      "location": "Valencia, Spain",
+      "locations": [
+        {
+          "id": "valencia",
+          "label": "Valencia, Spain",
+          "company": "MVM CARGO SOCIEDAD LIMITADA",
+          "address": "El domicilio social se fija en Paseo ROSSERS, Número 14,\nEscalera I, Piso 3, Puerta 1, Torrent, C.P. 46900, Valencia, España",
+          "emails": ["office@mvmcargo.com"]
+        },
+        {
+          "id": "kyiv",
+          "label": "Київ, Україна",
+          "company": "MVM CARGO LLC",
+          "address": "UKRAINE, 01042, Kyiv, st. McCain John, building 39, office 15",
+          "emails": ["office@mvmcargo.com"]
+        }
+      ],
       "contactButton": {
         "label": "Зв'язатися",
         "href": "/contact"
