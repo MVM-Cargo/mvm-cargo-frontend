@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, MapPin, SendHorizonal } from "lucide-react";
+import { Mail, MapPin, SendHorizonal, ShieldCheck } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -23,6 +23,7 @@ type FooterData = {
   email: string;
   locations: FooterLocation[];
   contactButton: { label: string; href: string };
+  support247: { value: string; label: string };
 };
 
 type PopoverPosition = {
@@ -229,17 +230,29 @@ export default function Footer() {
             ))}
           </div>
 
-          <motion.a
-            href={withLocaleHref(data.contactButton.href, locale)}
-            {...externalLinkProps(data.contactButton.href)}
-            className="inline-flex items-center justify-center gap-2 rounded-none border border-amber-300/55 bg-amber-500/15 px-5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-amber-100"
-            whileHover={{ y: -2, scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 320, damping: 18 }}
-          >
-            {data.contactButton.label}
-            <SendHorizonal className="h-4 w-4" />
-          </motion.a>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:justify-end">
+            <div className="inline-flex items-center gap-2.5 border border-white/12 bg-white/5 px-3.5 py-2 text-slate-100">
+              <ShieldCheck className="h-4 w-4 text-amber-300" />
+              <span className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold tracking-wide text-white">
+                {data.support247.value}
+              </span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                {data.support247.label}
+              </span>
+            </div>
+
+            <motion.a
+              href={withLocaleHref(data.contactButton.href, locale)}
+              {...externalLinkProps(data.contactButton.href)}
+              className="inline-flex items-center justify-center gap-2 rounded-none border border-amber-300/55 bg-amber-500/15 px-5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-amber-100"
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 320, damping: 18 }}
+            >
+              {data.contactButton.label}
+              <SendHorizonal className="h-4 w-4" />
+            </motion.a>
+          </div>
         </div>
       </GlassCard>
     </footer>

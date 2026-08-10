@@ -48,7 +48,7 @@ export default function Hero() {
   const data = t.raw("HardcodedData.hero") as HeroData;
 
   return (
-    <section id="about" className="section-shell mt-0">
+    <section className="section-shell mt-0">
       <motion.div
         variants={container}
         initial="hidden"

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import seaRoutesImage from "@/public/images/sea_routes.png";
+import networkImage from "@/public/images/network.png";
 
 type NetworkData = {
   sectionTitle: string;
@@ -21,25 +22,22 @@ export default function Network() {
 
   // TODO: HARDCODED_DATA - Find and replace real links/texts/images in src/messages/en.json
   const data = t.raw("HardcodedData.network") as NetworkData;
-  const networkImageUrl = data.networkImageUrl ?? data.mapImageUrl;
 
   return (
-    <section id="network" className="grid min-h-full grid-rows-[1fr] bg-[#0a1730] text-white lg:grid-cols-[0.34fr_0.66fr]">
+    <section id="network" className="grid bg-[#0a1730] text-white lg:grid-cols-2">
       <motion.div
         initial={{ opacity: 0, x: -16 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.45 }}
-        className="relative min-h-[220px] overflow-hidden border-r border-white/15"
+        className="relative min-h-[280px] overflow-hidden border-b border-white/15 lg:min-h-[380px] lg:border-b-0 lg:border-r"
       >
         <Image
           src={seaRoutesImage}
           alt={data.seaRoutes.title}
           fill
-          // Narrow column on desktop (~0.34 of Network); full width below lg.
-          // No priority — below-fold; lazy + blur keeps Hero bandwidth free.
-          sizes="(max-width: 1024px) 100vw, 280px"
-          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-fill"
           placeholder="blur"
           quality={80}
         />
@@ -61,14 +59,16 @@ export default function Network() {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.45, delay: 0.05 }}
-        className="relative min-h-[220px] overflow-hidden"
+        className="relative min-h-[280px] overflow-hidden lg:min-h-[380px]"
       >
         <Image
-          src={networkImageUrl}
-          alt=""
+          src={networkImage}
+          alt={data.ourNetwork.title}
           fill
-          sizes="(max-width: 1024px) 100vw, 40vw"
-          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-fill"
+          placeholder="blur"
+          quality={80}
         />
       </motion.div>
     </section>
