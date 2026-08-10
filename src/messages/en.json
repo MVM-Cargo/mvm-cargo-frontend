@@ -8,7 +8,7 @@
       "links": [
         {
           "label": "About Us",
-          "href": "#about"
+          "href": "/about"
         },
         {
           "label": "Companies",
@@ -16,15 +16,7 @@
         },
         {
           "label": "Services",
-          "href": "#services"
-        },
-        {
-          "label": "Markets",
-          "href": "#network"
-        },
-        {
-          "label": "News",
-          "href": "#news"
+          "href": "/services"
         },
         {
           "label": "Contacts",
@@ -47,7 +39,7 @@
         {
           "icon": "globe",
           "title": "Global Reach",
-          "description": "10+ countries"
+          "description": "International corridors"
         },
         {
           "icon": "train",
@@ -298,8 +290,22 @@
       },
       "backHome": "Back to Home"
     },
-    "stats": {
-      "items": [
+    "about": {
+      "page": {
+        "eyebrow": "Who We Are",
+        "title": "About MVM Group",
+        "intro": [
+          "MVM Group operates in international grain trading and logistics, connecting agricultural origins with buyers and processors across global markets. Through MVM Trade, MVM Logistics, and MVM Cargo, we source, move, and deliver grains and oilseeds with one accountable team.",
+          "Our focus is bulk agricultural commodities — cereals, legumes, and oilseeds — supplied in raw form or prepared for further processing. We coordinate trading, rail, road, and sea legs so product reaches the destination on schedule.",
+          "Trade is conducted in line with technical regulations required by the European Union, the United States, and Asian markets, including the certificates and permits needed for import and export. We guarantee the quality of every shipment and understand how critical timely delivery is for your production."
+        ],
+        "backHome": "Back to Home",
+        "contentsTitle": "Contents",
+        "ctaLabel": "Get in Touch",
+        "ctaHref": "/contact",
+        "ctaClosing": "Contact us in any convenient way. We will help you choose the right commodity, advise on specifications, and deliver to your region on time. Open to mutually beneficial cooperation!"
+      },
+      "highlights": [
         {
           "icon": "building",
           "value": "3",
@@ -324,96 +330,124 @@
           "icon": "anchor",
           "value": "15+",
           "label": "Port Terminals"
+        }
+      ],
+      "sections": [
+        {
+          "id": "supply",
+          "title": "The peculiarity of grain supply",
+          "paragraphs": [
+            "Export of grains and oilseeds sits at the center of Ukraine's trade relationships with the world. For farmers and processors to reach international buyers successfully, an exporter must manage quality, documentation, customs, and logistics as one continuous process.",
+            "MVM Group takes responsibility for each of these factors — from grade control at load point to vessel or truck delivery — so partners can focus on production and sales rather than transport complexity."
+          ],
+          "bullets": [
+            "Quality and freshness preserved through controlled storage and timely movement",
+            "Certificates and phytosanitary documentation prepared for destination markets",
+            "Customs paperwork and broker coordination at border crossings",
+            "Integrated rail, road, and sea logistics under one operations desk"
+          ]
         },
         {
-          "icon": "shield",
-          "value": "24/7",
-          "label": "Support"
+          "id": "quality",
+          "title": "The quality of our commodities",
+          "paragraphs": [
+            "Grain and oilseeds from MVM Group are natural raw materials for food, feed, and industrial processing. We work with verified origins and apply inspection and grading before loading to protect contract specifications.",
+            "Our trading and logistics teams strive for timely deliveries to maintain product quality and the reputation of every shipment. Each movement is accompanied by documentation required for customs authorities and end customers."
+          ],
+          "bullets": [
+            "Wheat, corn, barley, sunflower, and rapeseed in bulk export programs",
+            "Quality-assured supply chains with documented grade control",
+            "Laboratory testing and batch traceability where required",
+            "Transparent specifications aligned with buyer and regulator requirements"
+          ]
+        },
+        {
+          "id": "trade",
+          "title": "Grain trading and delivery",
+          "paragraphs": [
+            "MVM Group helps buyers and sellers move natural agricultural products from origin to destination. We procure and deliver in bulk, aligning commercial terms with logistics capacity so the final cost and schedule remain predictable.",
+            "Our goal is to source the highest-quality product for further processing and distribution while introducing a culture of care for consumers at every stage — from farm gate to port and inland delivery."
+          ],
+          "bullets": [
+            "European-level service across trading, forwarding, and documentation",
+            "Only certified products with multistep quality control",
+            "Individual approach to each partner and customer",
+            "Secure payment structures and favorable terms for entrepreneurs",
+            "Logistics and customs control handled by MVM operations teams",
+            "Delivery across Europe, the Black Sea region, MENA, and selected global destinations"
+          ]
         }
       ]
     },
     "services": {
       "sectionTitle": "Our Services",
+      "page": {
+        "eyebrow": "What We Offer",
+        "title": "Our Services",
+        "intro": [
+          "MVM Group ensures dependable fulfillment of its delivery and forwarding commitments — moving your cargo to the destination on the agreed schedule.",
+          "We organize transport support for your business by road, rail, and sea, covering the full cycle of related operations with a complete package of documentary support."
+        ],
+        "backHome": "Back to Home",
+        "ctaLabel": "Discuss Your Shipment",
+        "ctaHref": "/contact"
+      },
       "items": [
         {
           "icon": "wheat",
           "title": "Grain Trading",
-          "preview": {
-            "title": "Grain Flows",
-            "description": "Origin-to-destination trading coverage with reliable offtake and quality-controlled supply chains.",
-            "imageUrl": "/images/trade.png",
-            "mapImageUrl": "/images/network.png"
-          }
+          "description": "Sourcing and trading of grains and oilseeds with quality control at origin, contract execution, and alignment with your production and shipment windows.",
+          "points": [
+            "Direct procurement from verified suppliers in key origin regions",
+            "Quality inspection and grading before loading",
+            "Spot and forward contracts tailored to your volume and timing"
+          ]
         },
         {
           "icon": "train",
           "title": "Rail Transport",
-          "preview": {
-            "title": "Rail Corridors",
-            "description": "Coordinated wagon fleets and terminal links moving bulk cargo across key Eurasian corridors.",
-            "imageUrl": "/images/logistic.png",
-            "mapImageUrl": "/images/network.png"
-          }
+          "description": "A full range of services using rail transport. Our team provides comprehensive freight forwarding for organizing rail shipments and forwarding cargo along your specified route across Ukraine and into European corridors.",
+          "points": []
         },
         {
           "icon": "truck",
           "title": "Road Freight",
-          "preview": {
-            "title": "European Road Network",
-            "description": "Flexible trucking capacity for first- and last-mile connections across European markets.",
-            "imageUrl": "/images/cargo.png",
-            "mapImageUrl": "/images/network.png"
-          }
+          "description": "We work with fleet owners across Ukraine and Europe — able to promptly and reliably provide trucks, including grain carriers with body volumes from 35 m³ to 70 m³ with side or rear unloading, for pickup, delivery, and cross-border legs.",
+          "points": []
         },
         {
           "icon": "ship",
           "title": "Sea Freight",
-          "preview": {
-            "title": "Sea Routes",
-            "description": "From Odessa and terminal ports to major destination ports worldwide.",
-            "imageUrl": "/images/sea_routes.png",
-            "mapImageUrl": "/images/network.png"
-          }
+          "description": "Ocean shipments from Black Sea and terminal ports to destination ports worldwide. We arrange charter and liner capacity for bulk agricultural cargoes, coordinating load and discharge schedules with your inland logistics.",
+          "points": []
         },
         {
           "icon": "boxes",
-          "title": "Freight Forwarding",
-          "preview": {
-            "title": "Multimodal Forwarding",
-            "description": "End-to-end forwarding that syncs rail, sea, and road legs into one controlled movement plan.",
-            "imageUrl": "/images/cargo.png",
-            "mapImageUrl": "/images/sea_routes.png"
-          }
+          "title": "Multimodal Transport",
+          "description": "",
+          "points": [
+            "Selection of optimal cargo routing across modes",
+            "Shipments organized by road, rail, and sea within one movement plan",
+            "Transit corridors across Ukraine and into European and Mediterranean networks"
+          ]
         },
         {
           "icon": "file",
           "title": "Documentation",
-          "preview": {
-            "title": "Trade Documentation",
-            "description": "Accurate shipping, compliance, and trade paperwork prepared to keep cargo moving without delay.",
-            "imageUrl": "/images/trade.png",
-            "mapImageUrl": "/images/network.png"
-          }
+          "description": "Preparation and handling of shipping, trade, and compliance documents — bills of lading, certificates, contracts, and customs paperwork — so cargo moves without delay at borders, ports, and terminals.",
+          "points": []
         },
         {
           "icon": "warehouse",
           "title": "Storage Solutions",
-          "preview": {
-            "title": "Storage & Terminals",
-            "description": "Strategic storage and terminal capacity that buffers supply, demand, and vessel schedules.",
-            "imageUrl": "/images/logistic.png",
-            "mapImageUrl": "/images/sea_routes.png"
-          }
+          "description": "Access to silos, warehouses, and terminal capacity at strategic origin and port hubs. We help buffer supply against demand peaks and vessel schedules while preserving cargo quality and contract specifications.",
+          "points": []
         },
         {
           "icon": "shield",
           "title": "Customs Support",
-          "preview": {
-            "title": "Customs Clearance",
-            "description": "Hands-on customs support across borders to reduce friction and protect delivery timelines.",
-            "imageUrl": "/images/network.png",
-            "mapImageUrl": "/images/sea_routes.png"
-          }
+          "description": "Practical customs clearance support at border crossings — classification review, broker coordination, and rapid response to inspections — to protect delivery timelines and keep landed costs predictable.",
+          "points": []
         }
       ]
     },
@@ -458,6 +492,10 @@
       "contactButton": {
         "label": "Contact Us",
         "href": "/contact"
+      },
+      "support247": {
+        "value": "24/7",
+        "label": "Support"
       }
     }
   }
