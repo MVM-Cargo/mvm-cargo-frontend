@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 export const GLASSMORPHISM_CLASS =
-  "backdrop-blur-md bg-white/5 dark:bg-black/20 border border-white/10 shadow-2xl rounded-2xl";
+  "backdrop-blur-md bg-white/75 border border-slate-200/90 shadow-[0_8px_30px_rgba(15,23,42,0.06)] rounded-2xl";
 
 type GlassCardProps = HTMLAttributes<HTMLDivElement>;
 

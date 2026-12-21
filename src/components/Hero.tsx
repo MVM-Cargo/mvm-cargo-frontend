@@ -5,7 +5,6 @@ import { ArrowRight, Globe2, Ship, TrainFront, Wheat } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
-import { GLASSMORPHISM_CLASS } from "@/src/components/ui/GlassCard";
 import { externalLinkProps, handleAnchorClick, withLocaleHref } from "@/src/lib/smoothScroll";
 
 type HeroData = {
@@ -53,7 +52,7 @@ export default function Hero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative min-h-[clamp(420px,66vw,720px)] overflow-hidden border border-white/15 bg-[#05070d]"
+        className="relative min-h-[clamp(420px,66vw,720px)] overflow-hidden border border-slate-200 bg-slate-900"
       >
         <Image
           src={data.backgroundImageUrl}
@@ -99,7 +98,7 @@ export default function Hero() {
                   className={`group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${
                     isPrimary
                       ? "bg-amber-500 text-slate-950 hover:bg-amber-400"
-                      : `${GLASSMORPHISM_CLASS} border-white/35 text-slate-100 hover:border-white/70 hover:bg-white/10`
+                      : "border border-white/45 bg-white/15 text-white backdrop-blur-md hover:border-white/70 hover:bg-white/25"
                   }`}
                   whileHover={isPrimary ? { y: -2, scale: 1.02 } : { y: -2 }}
                   whileTap={{ scale: 0.97 }}

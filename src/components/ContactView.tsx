@@ -16,6 +16,7 @@ import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from "re
 
 import GlassCard from "@/src/components/ui/GlassCard";
 import Header from "@/src/components/Header";
+import { SHOW_NON_EMAIL_CONTACTS } from "@/src/lib/contactChannels";
 
 type FieldOption = { value: string; label: string; description?: string };
 type RequestMode = "delivery" | "buy" | "";
@@ -67,9 +68,9 @@ type FooterContact = {
 };
 
 const fieldClassName =
-  "w-full border border-white/12 bg-white/5 px-3.5 py-2.5 text-sm text-slate-100 outline-none backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-300 placeholder:text-slate-400 focus:border-amber-300/55 focus:bg-white/[0.07] focus:shadow-[0_0_0_1px_rgba(245,158,11,0.28),0_0_24px_rgba(245,158,11,0.12)]";
+  "w-full border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-[border-color,box-shadow,background-color] duration-300 placeholder:text-slate-400 focus:border-amber-600/55 focus:bg-amber-50/40 focus:shadow-[0_0_0_1px_rgba(217,119,6,0.22),0_0_18px_rgba(245,158,11,0.1)]";
 
-const labelClassName = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-300";
+const labelClassName = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500";
 
 function toTelHref(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
@@ -155,7 +156,7 @@ export default function ContactView({ initialService = "" }: { initialService?: 
       <Header />
 
       <section className="section-shell relative pt-24 md:pt-28">
-        <div className="pointer-events-none absolute inset-x-0 top-10 -z-10 h-72 bg-[radial-gradient(circle_at_20%_20%,rgba(245,158,11,0.18),transparent_45%),radial-gradient(circle_at_85%_0%,rgba(59,130,246,0.14),transparent_40%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-10 -z-10 h-72 bg-[radial-gradient(circle_at_20%_20%,rgba(245,158,11,0.12),transparent_45%),radial-gradient(circle_at_85%_0%,rgba(59,130,246,0.08),transparent_40%)]" />
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -164,29 +165,29 @@ export default function ContactView({ initialService = "" }: { initialService?: 
           className="mb-6 flex flex-col gap-4 px-5 md:mb-8 md:flex-row md:items-end md:justify-between md:px-7"
         >
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-300">{data.eyebrow}</p>
-            <h1 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-white md:text-5xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-700">{data.eyebrow}</p>
+            <h1 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
               {data.title}
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 md:text-base">{data.subtitle}</p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 md:text-base">{data.subtitle}</p>
           </div>
 
           <Link
             href={`/${locale}`}
-            className="inline-flex w-fit items-center gap-2 border border-white/15 bg-white/5 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-100 backdrop-blur-md transition-colors hover:border-amber-300/40 hover:text-amber-100"
+            className="inline-flex w-fit items-center gap-2 border border-slate-200 bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-700 shadow-sm transition-colors hover:border-amber-600/40 hover:text-amber-800"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {data.backHome}
           </Link>
         </motion.div>
 
-        <div className="grid gap-0 border border-white/15 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.7fr)]">
+        <div className="grid gap-0 border border-slate-200 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,0.7fr)]">
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            <GlassCard className="h-full rounded-none border-0 bg-[#071529]/70 p-5 shadow-none md:p-7">
+            <GlassCard className="h-full rounded-none border-0 bg-white p-5 shadow-none md:p-7">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.97 }}
@@ -194,11 +195,11 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                   transition={{ type: "spring", stiffness: 260, damping: 22 }}
                   className="flex min-h-[420px] flex-col items-start justify-center"
                 >
-                  <div className="inline-flex h-12 w-12 items-center justify-center border border-amber-300/45 bg-amber-500/15 text-amber-200">
+                  <div className="inline-flex h-12 w-12 items-center justify-center border border-amber-600/40 bg-amber-500/12 text-amber-700">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
-                  <h2 className="mt-5 text-2xl font-bold text-white">{data.form.successTitle}</h2>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">{data.form.successBody}</p>
+                  <h2 className="mt-5 text-2xl font-bold text-slate-900">{data.form.successTitle}</h2>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600">{data.form.successBody}</p>
                 </motion.div>
               ) : (
                 <form onSubmit={onSubmit} className="space-y-4" noValidate>
@@ -217,13 +218,13 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                             }}
                             className={`border px-4 py-3 text-left transition-colors ${
                               selected
-                                ? "border-amber-300/55 bg-amber-500/15 shadow-[0_0_0_1px_rgba(245,158,11,0.22)]"
-                                : "border-white/12 bg-white/5 hover:border-white/25"
+                                ? "border-amber-600/50 bg-amber-500/12 shadow-[0_0_0_1px_rgba(217,119,6,0.18)]"
+                                : "border-slate-200 bg-slate-50 hover:border-slate-300"
                             }`}
                           >
-                            <p className="text-sm font-semibold text-white">{option.label}</p>
+                            <p className="text-sm font-semibold text-slate-900">{option.label}</p>
                             {option.description ? (
-                              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{option.description}</p>
+                              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{option.description}</p>
                             ) : null}
                           </button>
                         );
@@ -243,11 +244,11 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                           onChange={(event) => setInquiryType(event.target.value)}
                           className={`${fieldClassName} appearance-none`}
                         >
-                          <option value="" className="bg-[#0b1220]">
+                          <option value="" className="bg-white text-slate-900">
                             {data.form.inquiryType.placeholder}
                           </option>
                           {data.form.inquiryType.options.map((option) => (
-                            <option key={option.value} value={option.value} className="bg-[#0b1220]">
+                            <option key={option.value} value={option.value} className="bg-white text-slate-900">
                               {option.label}
                             </option>
                           ))}
@@ -267,11 +268,11 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                               onChange={(event) => setCommodity(event.target.value)}
                               className={`${fieldClassName} appearance-none`}
                             >
-                              <option value="" className="bg-[#0b1220]">
+                              <option value="" className="bg-white text-slate-900">
                                 {data.form.commodity.placeholder}
                               </option>
                               {data.form.commodity.options.map((option) => (
-                                <option key={option.value} value={option.value} className="bg-[#0b1220]">
+                                <option key={option.value} value={option.value} className="bg-white text-slate-900">
                                   {option.label}
                                 </option>
                               ))}
@@ -318,11 +319,11 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                           onChange={(event) => setServiceType(event.target.value)}
                           className={`${fieldClassName} appearance-none`}
                         >
-                          <option value="" className="bg-[#0b1220]">
+                          <option value="" className="bg-white text-slate-900">
                             {data.form.serviceType.placeholder}
                           </option>
                           {serviceOptions.map((option) => (
-                            <option key={option.value} value={option.value} className="bg-[#0b1220]">
+                            <option key={option.value} value={option.value} className="bg-white text-slate-900">
                               {option.label}
                             </option>
                           ))}
@@ -348,7 +349,7 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                         ) : (
                           <FieldShell>
                             <p className={labelClassName}>{data.form.shipFrom.label.replace("*", "")}</p>
-                            <div className="border border-dashed border-amber-300/30 bg-amber-500/10 px-3.5 py-2.5 text-sm leading-relaxed text-amber-100">
+                            <div className="border border-dashed border-amber-600/30 bg-amber-500/10 px-3.5 py-2.5 text-sm leading-relaxed text-amber-900">
                               {data.form.shipFromHandled}
                             </div>
                           </FieldShell>
@@ -411,41 +412,43 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                         </FieldShell>
                       </div>
 
-                      <div className="grid items-end gap-4 md:grid-cols-2">
-                        <FieldShell>
-                          <label className={labelClassName} htmlFor="otherChannel">
-                            {data.form.otherContact.label}
-                          </label>
-                          <select
-                            id="otherChannel"
-                            value={otherChannel}
-                            onChange={(event) => setOtherChannel(event.target.value)}
-                            className={`${fieldClassName} appearance-none`}
-                          >
-                            <option value="" className="bg-[#0b1220]">
-                              {data.form.otherContact.placeholder}
-                            </option>
-                            {data.form.otherContact.options.map((option) => (
-                              <option key={option.value} value={option.value} className="bg-[#0b1220]">
-                                {option.label}
+                      {SHOW_NON_EMAIL_CONTACTS ? (
+                        <div className="grid items-end gap-4 md:grid-cols-2">
+                          <FieldShell>
+                            <label className={labelClassName} htmlFor="otherChannel">
+                              {data.form.otherContact.label}
+                            </label>
+                            <select
+                              id="otherChannel"
+                              value={otherChannel}
+                              onChange={(event) => setOtherChannel(event.target.value)}
+                              className={`${fieldClassName} appearance-none`}
+                            >
+                              <option value="" className="bg-white text-slate-900">
+                                {data.form.otherContact.placeholder}
                               </option>
-                            ))}
-                          </select>
-                        </FieldShell>
-                        <FieldShell>
-                          <label className="sr-only" htmlFor="otherContactValue">
-                            {data.form.otherContact.usernamePlaceholder}
-                          </label>
-                          <input
-                            id="otherContactValue"
-                            type="text"
-                            value={otherContactValue}
-                            onChange={(event) => setOtherContactValue(event.target.value)}
-                            placeholder={data.form.otherContact.usernamePlaceholder}
-                            className={fieldClassName}
-                          />
-                        </FieldShell>
-                      </div>
+                              {data.form.otherContact.options.map((option) => (
+                                <option key={option.value} value={option.value} className="bg-white text-slate-900">
+                                  {option.label}
+                                </option>
+                              ))}
+                            </select>
+                          </FieldShell>
+                          <FieldShell>
+                            <label className="sr-only" htmlFor="otherContactValue">
+                              {data.form.otherContact.usernamePlaceholder}
+                            </label>
+                            <input
+                              id="otherContactValue"
+                              type="text"
+                              value={otherContactValue}
+                              onChange={(event) => setOtherContactValue(event.target.value)}
+                              placeholder={data.form.otherContact.usernamePlaceholder}
+                              className={fieldClassName}
+                            />
+                          </FieldShell>
+                        </div>
+                      ) : null}
 
                       <FieldShell>
                         <label className={labelClassName} htmlFor="message">
@@ -461,12 +464,12 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                         />
                       </FieldShell>
 
-                      {error ? <p className="text-sm text-amber-200">{error}</p> : null}
+                      {error ? <p className="text-sm text-amber-700">{error}</p> : null}
 
                       <motion.button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex w-full items-center justify-center gap-2 border border-amber-300/65 bg-amber-500/30 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-amber-50 shadow-[0_0_32px_rgba(245,158,11,0.35)] disabled:cursor-not-allowed disabled:opacity-70 md:w-auto"
+                        className="inline-flex w-full items-center justify-center gap-2 border border-amber-600/55 bg-amber-500 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_8px_24px_rgba(245,158,11,0.28)] disabled:cursor-not-allowed disabled:opacity-70 md:w-auto"
                         whileHover={submitting ? undefined : { y: -2, scale: 1.01 }}
                         whileTap={submitting ? undefined : { scale: 0.98 }}
                         transition={{ type: "spring", stiffness: 320, damping: 18 }}
@@ -485,29 +488,33 @@ export default function ContactView({ initialService = "" }: { initialService?: 
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="border-t border-white/15 lg:border-l lg:border-t-0"
+            className="border-t border-slate-200 lg:border-l lg:border-t-0"
           >
-            <GlassCard className="h-full rounded-none border-0 bg-black/25 p-5 shadow-none backdrop-blur-md md:p-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300">{data.sidebar.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{data.sidebar.description}</p>
+            <GlassCard className="h-full rounded-none border-0 bg-slate-50 p-5 shadow-none md:p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-700">{data.sidebar.title}</p>
+              {SHOW_NON_EMAIL_CONTACTS ? (
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{data.sidebar.description}</p>
+              ) : null}
 
               <div className="mt-6 space-y-3">
+                {SHOW_NON_EMAIL_CONTACTS ? (
+                <>
                 <motion.a
                   href={data.sidebar.whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block border border-emerald-400/25 bg-emerald-500/10 p-4 backdrop-blur-md transition-colors hover:border-emerald-300/45"
+                  className="group block border border-emerald-600/25 bg-emerald-500/10 p-4 transition-colors hover:border-emerald-600/45"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.985 }}
                 >
                   <div className="flex items-start gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center border border-emerald-300/35 bg-emerald-500/15 text-emerald-200">
+                    <span className="inline-flex h-10 w-10 items-center justify-center border border-emerald-600/30 bg-emerald-500/15 text-emerald-700">
                       <MessageCircle className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-white">{data.sidebar.whatsapp.label}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-300">{data.sidebar.whatsapp.description}</p>
-                      <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-200">
+                      <p className="text-sm font-semibold text-slate-900">{data.sidebar.whatsapp.label}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{data.sidebar.whatsapp.description}</p>
+                      <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-700">
                         {data.sidebar.whatsapp.cta}
                         <Send className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </p>
@@ -519,18 +526,18 @@ export default function ContactView({ initialService = "" }: { initialService?: 
                   href={data.sidebar.telegram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block border border-sky-400/25 bg-sky-500/10 p-4 backdrop-blur-md transition-colors hover:border-sky-300/45"
+                  className="group block border border-sky-600/25 bg-sky-500/10 p-4 transition-colors hover:border-sky-600/45"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.985 }}
                 >
                   <div className="flex items-start gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center border border-sky-300/35 bg-sky-500/15 text-sky-200">
+                    <span className="inline-flex h-10 w-10 items-center justify-center border border-sky-600/30 bg-sky-500/15 text-sky-700">
                       <Send className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-white">{data.sidebar.telegram.label}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-300">{data.sidebar.telegram.description}</p>
-                      <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-sky-200">
+                      <p className="text-sm font-semibold text-slate-900">{data.sidebar.telegram.label}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{data.sidebar.telegram.description}</p>
+                      <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-sky-700">
                         {data.sidebar.telegram.cta}
                         <Send className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </p>
@@ -540,37 +547,39 @@ export default function ContactView({ initialService = "" }: { initialService?: 
 
                 <motion.a
                   href={phoneHref}
-                  className="group flex items-center gap-3 border border-white/12 bg-white/5 p-4 backdrop-blur-md transition-colors hover:border-amber-300/40"
+                  className="group flex items-center gap-3 border border-slate-200 bg-white p-4 transition-colors hover:border-amber-600/40"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.985 }}
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center border border-amber-300/35 bg-amber-500/10 text-amber-200">
+                  <span className="inline-flex h-10 w-10 items-center justify-center border border-amber-600/30 bg-amber-500/10 text-amber-700">
                     <Phone className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-300">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                       {data.sidebar.phone.label}
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-white">{footer.phone}</p>
-                    <p className="mt-1 text-[11px] uppercase tracking-[0.08em] text-amber-200">{data.sidebar.phone.cta}</p>
+                    <p className="mt-1 text-sm font-semibold text-slate-900">{footer.phone}</p>
+                    <p className="mt-1 text-[11px] uppercase tracking-[0.08em] text-amber-700">{data.sidebar.phone.cta}</p>
                   </div>
                 </motion.a>
+                </>
+                ) : null}
 
                 <motion.a
                   href={emailHref}
-                  className="group flex items-center gap-3 border border-white/12 bg-white/5 p-4 backdrop-blur-md transition-colors hover:border-amber-300/40"
+                  className="group flex items-center gap-3 border border-slate-200 bg-white p-4 transition-colors hover:border-amber-600/40"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.985 }}
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center border border-amber-300/35 bg-amber-500/10 text-amber-200">
+                  <span className="inline-flex h-10 w-10 items-center justify-center border border-amber-600/30 bg-amber-500/10 text-amber-700">
                     <Mail className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-300">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                       {data.sidebar.email.label}
                     </p>
-                    <p className="mt-1 truncate text-sm font-semibold text-white">{footer.email}</p>
-                    <p className="mt-1 text-[11px] uppercase tracking-[0.08em] text-amber-200">{data.sidebar.email.cta}</p>
+                    <p className="mt-1 truncate text-sm font-semibold text-slate-900">{footer.email}</p>
+                    <p className="mt-1 text-[11px] uppercase tracking-[0.08em] text-amber-700">{data.sidebar.email.cta}</p>
                   </div>
                 </motion.a>
               </div>

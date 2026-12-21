@@ -40,10 +40,10 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <div
-        className={`${manrope.variable} ${spaceGrotesk.variable} relative min-h-screen overflow-x-hidden font-[family-name:var(--font-manrope)] text-slate-100`}
+        className={`${manrope.variable} ${spaceGrotesk.variable} relative min-h-screen overflow-x-hidden font-[family-name:var(--font-manrope)] text-slate-900`}
       >
         <div className="noise-layer pointer-events-none fixed inset-0 -z-20" />
-        <div className="absolute inset-0 -z-30 bg-[#05070d]" />
+        <div className="absolute inset-0 -z-30 bg-[#f5f7fb]" />
         {children}
       </div>
     </NextIntlClientProvider>

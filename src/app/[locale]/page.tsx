@@ -10,7 +10,7 @@ export default function HomePage() {
       <Header />
       <Hero />
       <Companies />
-      <section className="section-shell mt-0 border border-white/15 border-t-0">
+      <section className="section-shell mt-0 border border-slate-200 border-t-0">
         <Network />
       </section>
       <Footer />
