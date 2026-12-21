@@ -24,13 +24,13 @@ export default function Network() {
   const data = t.raw("HardcodedData.network") as NetworkData;
 
   return (
-    <section id="network" className="grid bg-[#0a1730] text-white lg:grid-cols-2">
+    <section id="network" className="grid bg-slate-100 text-white lg:grid-cols-2">
       <motion.div
         initial={{ opacity: 0, x: -16 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.45 }}
-        className="relative min-h-[280px] overflow-hidden border-b border-white/15 lg:min-h-[380px] lg:border-b-0 lg:border-r"
+        className="relative min-h-[280px] overflow-hidden border-b border-slate-200 lg:min-h-[380px] lg:border-b-0 lg:border-r"
       >
         <Image
           src={seaRoutesImage}

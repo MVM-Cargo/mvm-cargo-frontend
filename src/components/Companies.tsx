@@ -93,7 +93,7 @@ function LearnMoreButton({ label, serviceKey, disabled, isOpening, onPress }: Le
             }
       }
       transition={{ type: "spring", stiffness: 380, damping: 22 }}
-      className="relative mt-6 inline-flex w-fit items-center gap-2 overflow-hidden rounded-none border border-amber-300/45 bg-amber-500/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-amber-100 will-change-transform disabled:pointer-events-none"
+      className="relative mt-6 inline-flex w-fit items-center gap-2 overflow-hidden rounded-none border border-amber-300/55 bg-amber-500/25 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-amber-50 will-change-transform disabled:pointer-events-none"
     >
       <AnimatePresence>
         {tapId > 0 ? (
@@ -213,7 +213,7 @@ export default function Companies() {
 
   return (
     <section id="companies" className="section-shell mt-0">
-      <div className="grid gap-0 border border-white/15 border-t-0 lg:grid-cols-3">
+      <div className="grid gap-0 border border-slate-200 border-t-0 lg:grid-cols-3">
         {data.items.map((company, index) => (
           <motion.div
             key={company.title}
@@ -223,7 +223,7 @@ export default function Companies() {
             transition={{ duration: 0.5, delay: index * 0.08 }}
             className="group relative"
           >
-            <GlassCard className="relative h-full overflow-hidden rounded-none border-x-0 border-y-0 p-5 shadow-none transition-[box-shadow] duration-500 group-hover:shadow-[inset_0_0_0_1px_rgba(245,158,11,0.4),0_0_28px_rgba(245,158,11,0.12)]">
+            <GlassCard className="relative h-full overflow-hidden rounded-none border-x-0 border-y-0 p-5 shadow-none transition-[box-shadow] duration-500 group-hover:shadow-[inset_0_0_0_1px_rgba(217,119,6,0.35),0_0_24px_rgba(245,158,11,0.1)]">
               <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute inset-0 origin-center opacity-55 transition-[opacity,transform] duration-500 ease-out group-hover:scale-105 group-hover:opacity-70">
                   <Image
@@ -235,7 +235,7 @@ export default function Companies() {
                   />
                 </div>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/22 to-[#05070d]/70 transition-[background] duration-500 group-hover:from-black/5 group-hover:via-black/16 group-hover:to-[#05070d]/60" />
+              <div className="absolute inset-0 bg-gradient-to-b from-slate-950/25 via-slate-950/45 to-slate-950/78 transition-[background] duration-500 group-hover:from-slate-950/18 group-hover:via-slate-950/38 group-hover:to-slate-950/70" />
 
               <div className="relative z-10 flex h-full flex-col">
                 <h3 className="text-2xl font-semibold uppercase text-white">{company.title}</h3>
@@ -278,7 +278,7 @@ export default function Companies() {
                   <motion.button
                     type="button"
                     aria-label={data.modal.closeLabel}
-                    className="absolute inset-0 bg-[#05070d]/72 backdrop-blur-md"
+                    className="absolute inset-0 bg-slate-900/45 backdrop-blur-md"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -290,7 +290,7 @@ export default function Companies() {
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby={titleId}
-                    className="relative z-10 w-full max-w-3xl overflow-hidden border border-white/15 bg-[#07111f]/88 shadow-[0_0_0_1px_rgba(245,158,11,0.18),0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+                    className="relative z-10 w-full max-w-3xl overflow-hidden border border-slate-200 bg-white shadow-[0_0_0_1px_rgba(217,119,6,0.12),0_30px_80px_rgba(15,23,42,0.18)]"
                     initial={{ opacity: 0, y: 36, scale: 0.92, filter: "blur(6px)" }}
                     animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                     exit={{ opacity: 0, y: 22, scale: 0.96, filter: "blur(4px)" }}
@@ -304,22 +304,22 @@ export default function Companies() {
                         sizes="(max-width: 768px) 100vw, 768px"
                         className="object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#07111f] via-[#07111f]/55 to-black/20" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-white via-white/55 to-slate-900/25" />
                       <motion.button
                         type="button"
                         onClick={() => setSelected(null)}
                         aria-label={data.modal.closeLabel}
-                        className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center border border-white/20 bg-black/35 text-slate-100 backdrop-blur-md"
-                        whileHover={{ scale: 1.05, borderColor: "rgba(252, 211, 77, 0.55)" }}
+                        className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center border border-slate-200 bg-white/90 text-slate-700 backdrop-blur-md"
+                        whileHover={{ scale: 1.05, borderColor: "rgba(217, 119, 6, 0.55)" }}
                         whileTap={{ scale: 0.95 }}
                       >
                         <X className="h-4 w-4" />
                       </motion.button>
                       <div className="absolute inset-x-0 bottom-0 px-5 pb-4 md:px-7">
-                        <p className="text-xs font-semibold tracking-[0.06em] text-amber-300">
+                        <p className="text-xs font-semibold tracking-[0.06em] text-amber-700">
                           {selected.subtitle}
                         </p>
-                        <h3 id={titleId} className="mt-1 text-2xl font-bold uppercase text-white md:text-3xl">
+                        <h3 id={titleId} className="mt-1 text-2xl font-bold uppercase text-slate-900 md:text-3xl">
                           {selected.title}
                         </h3>
                       </div>
@@ -331,20 +331,20 @@ export default function Companies() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.14, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <p className="max-w-2xl text-sm leading-relaxed text-slate-200 md:text-[15px]">
+                      <p className="max-w-2xl text-sm leading-relaxed text-slate-600 md:text-[15px]">
                         {selected.details.description}
                       </p>
 
                       <div className="grid gap-5 md:grid-cols-2">
                         <div>
-                          <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-amber-200">
+                          <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-amber-700">
                             <Sparkles className="h-3.5 w-3.5" />
                             {data.modal.coreCapabilitiesTitle}
                           </div>
-                          <ul className="space-y-2 text-sm text-slate-100">
+                          <ul className="space-y-2 text-sm text-slate-700">
                             {selected.details.coreCapabilities.map((item) => (
                               <li key={item} className="flex items-start gap-2">
-                                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-amber-300" />
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-amber-600" />
                                 <span>{item}</span>
                               </li>
                             ))}
@@ -352,14 +352,14 @@ export default function Companies() {
                         </div>
 
                         <div>
-                          <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-amber-200">
+                          <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-amber-700">
                             <Sparkles className="h-3.5 w-3.5" />
                             {data.modal.performanceHighlightsTitle}
                           </div>
-                          <ul className="space-y-2 text-sm text-slate-100">
+                          <ul className="space-y-2 text-sm text-slate-700">
                             {selected.details.performanceHighlights.map((item) => (
                               <li key={item} className="flex items-start gap-2">
-                                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-amber-300" />
+                                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-amber-600" />
                                 <span>{item}</span>
                               </li>
                             ))}
